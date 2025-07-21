@@ -24,7 +24,11 @@ const ViewLeads = () => {
       }
 
       // Get leads for manager
+<<<<<<< HEAD
       const response = await api.get(`${BASE_URL}/leads`, {
+=======
+      const response = await api.get(`${BASE_URL}/api/leads`, {
+>>>>>>> 903eabc (All set)
         headers: { 
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -98,7 +102,11 @@ const ViewLeads = () => {
         return;
       }
 
+<<<<<<< HEAD
       const response = await api.delete(`${BASE_URL}/leads/${id}`, {
+=======
+      const response = await api.delete(`${BASE_URL}/api/leads/${id}`, {
+>>>>>>> 903eabc (All set)
         headers: { 
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'

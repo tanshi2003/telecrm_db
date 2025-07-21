@@ -14,7 +14,7 @@ const Leads = () => {
   const fetchLeadsAndUsers = React.useCallback(async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await api.get(`/leads`, {
+      const response = await api.get("/api/leads", {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
@@ -28,7 +28,7 @@ const Leads = () => {
       }
 
       // Fetch users
-      const usersResponse = await api.get(`/users`, {
+      const usersResponse = await api.get("/api/users", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setUsers(usersResponse.data.data || []);
@@ -68,7 +68,7 @@ const Leads = () => {
 
     try {
       const token = localStorage.getItem("token");
-      await api.delete(`/leads/${id}`, {
+      await api.delete(`/api/leads/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

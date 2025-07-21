@@ -21,7 +21,11 @@ const UpdateCampaign = () => {
     const fetchCampaigns = async () => {
       try {
         const token = localStorage.getItem("token");
+<<<<<<< HEAD
         const response = await api.get(`${BASE_URL}/campaigns`, {
+=======
+        const response = await api.get(`${BASE_URL}/api/campaigns`, {
+>>>>>>> 903eabc (All set)
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.data?.data) {
@@ -47,7 +51,11 @@ const UpdateCampaign = () => {
     if (!window.confirm("Are you sure you want to delete this campaign?")) return;
     try {
       const token = localStorage.getItem("token");
+<<<<<<< HEAD
       await api.delete(`${BASE_URL}/campaigns/${campaignId}`, {
+=======
+      await api.delete(`${BASE_URL}/api/campaigns/${campaignId}`, {
+>>>>>>> 903eabc (All set)
         headers: { Authorization: `Bearer ${token}` },
       });
       const updatedCampaigns = campaigns.filter((campaign) => campaign.id !== campaignId);

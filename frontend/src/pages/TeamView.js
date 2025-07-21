@@ -58,7 +58,11 @@ const TeamView = () => {
   const handleUserClick = async (member) => {
     try {
       const token = localStorage.getItem('token');
+<<<<<<< HEAD
       const response = await api.get(`${BASE_URL}/leads/user/${member.id}/lead-counts`, {
+=======
+      const response = await api.get(`${BASE_URL}/api/leads/user/${member.id}/lead-counts`, {
+>>>>>>> 903eabc (All set)
         headers: {
           Authorization: `Bearer ${token}`
         }

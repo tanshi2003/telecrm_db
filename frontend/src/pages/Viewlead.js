@@ -29,7 +29,11 @@ const Viewlead = () => {
     const fetchUsers = async () => {
       try {
         const token = localStorage.getItem("token");
+<<<<<<< HEAD
         const response = await api.get(`${BASE_URL}/users`, {
+=======
+        const response = await api.get(`${BASE_URL}/api/users`, {
+>>>>>>> 903eabc (All set)
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.data?.data) {
@@ -48,7 +52,11 @@ const Viewlead = () => {
       const fetchLead = async () => {
         try {
           const token = localStorage.getItem("token");
+<<<<<<< HEAD
            const response = await api.get(`${BASE_URL}/leads/${id}`, {
+=======
+           const response = await api.get(`${BASE_URL}/api/leads/${id}`, {
+>>>>>>> 903eabc (All set)
             headers: { Authorization: `Bearer ${token}` },
           });
           if (response.data) {

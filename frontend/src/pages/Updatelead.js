@@ -57,7 +57,11 @@ const Updatelead = () => {
     const fetchLeads = async () => {
       try {
         const token = localStorage.getItem("token");
+<<<<<<< HEAD
         const response = await api.get(`${BASE_URL}/leads`, {
+=======
+        const response = await api.get(`${BASE_URL}/api/leads`, {
+>>>>>>> 903eabc (All set)
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.data?.data) {
@@ -105,7 +109,11 @@ const Updatelead = () => {
     if (!window.confirm("Are you sure you want to delete this lead?")) return;
     try {
       const token = localStorage.getItem("token");
+<<<<<<< HEAD
       await api.delete(`${BASE_URL}/leads/${leadId}`, {
+=======
+      await api.delete(`${BASE_URL}/api/leads/${leadId}`, {
+>>>>>>> 903eabc (All set)
         headers: { Authorization: `Bearer ${token}` },
       });
       const updatedLeads = leads.filter((lead) => lead.id !== leadId);
