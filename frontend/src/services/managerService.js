@@ -47,7 +47,7 @@ export const getCampaignPerformance = async (managerId) => {
     try {
         const token = localStorage.getItem('token');
         const response = await fetch(
-            `${process.env.REACT_APP_API_BASE_URL}/campaigns`,
+            `${process.env.REACT_APP_API_BASE_URL}/api/campaigns`,
             {
                 headers: { 
                     Authorization: `Bearer ${token}`,
@@ -167,4 +167,4 @@ export const getUnassignedLeads = async () => {
     } catch (error) {
         throw error.response?.data || error.message;
     }
-};
+};

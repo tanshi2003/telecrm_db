@@ -104,7 +104,7 @@ function AddUser() {
       console.log("Sending data to server:", dataToSend);
 
       const response = await axios.post(
-          `${process.env.REACT_APP_API_BASE_URL}/users/register`, 
+          `${process.env.REACT_APP_API_BASE_URL}/api/users/register`, 
         dataToSend,
         {
           headers: {

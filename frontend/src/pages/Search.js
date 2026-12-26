@@ -82,7 +82,7 @@ const SearchPage = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-          `${process.env.REACT_APP_API_BASE_URL}/search?query=${searchQuery}&category=${searchCategory}`,
+          `${process.env.REACT_APP_API_BASE_URL}/api/search?query=${searchQuery}&category=${searchCategory}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -373,4 +373,4 @@ const SearchPage = () => {
   );
 };
 
-export default SearchPage;
+export default SearchPage;

@@ -44,7 +44,7 @@ const Activities = () => {
             const endpoint = (userRole === 'manager' || userRole === 'admin') ? 'all' : `user/${userId}`;
             console.log('Fetching activities from endpoint:', endpoint);
             
-            const response = await fetch(`${process.env.REACT_APP_API_BASE_URL}/activities/${endpoint}`, {
+            const response = await fetch(`${process.env.REACT_APP_API_BASE_URL}/api/activities/${endpoint}`, {
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`
                 }
@@ -253,7 +253,7 @@ const Activities = () => {
                                 <div className="mt-3 flex items-center">
                                     <div className="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 border border-blue-100">
                                         <FaUser className="mr-2" />
-                                        {user?.name || localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user"))?.name : "User"} • {user?.role?.charAt(0).toUpperCase() + user?.role?.slice(1)} View
+                                        {user?.name || localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user"))?.name : "User"} • {(localStorage.getItem("role") || "user").replace("_", " ").replace(/^./, (c) => c.toUpperCase())} View
                                     </div>
                                     <span className="ml-4 text-gray-500">
                                         {filteredActivities.length} Activities
@@ -398,4 +398,4 @@ const Activities = () => {
     );
 };
 
-export default Activities;
+export default Activities;

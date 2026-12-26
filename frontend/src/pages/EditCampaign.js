@@ -21,7 +21,7 @@ const EditCampaign = () => {
     const fetchCampaigns = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/campaigns`, {
+        const response = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/api/campaigns`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.data?.data) {
@@ -77,7 +77,7 @@ const EditCampaign = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.put(
-        `${process.env.REACT_APP_API_BASE_URL}/campaigns/${editForm.id}`,
+        `${process.env.REACT_APP_API_BASE_URL}/api/campaigns/${editForm.id}`,
         editForm,
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -111,7 +111,7 @@ const EditCampaign = () => {
     if (!window.confirm("Are you sure you want to delete this campaign?")) return;
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`${process.env.REACT_APP_API_BASE_URL}/campaigns/${campaignId}`, {
+      await axios.delete(`${process.env.REACT_APP_API_BASE_URL}/api/campaigns/${campaignId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const updatedCampaigns = campaigns.filter((campaign) => campaign.id !== campaignId);

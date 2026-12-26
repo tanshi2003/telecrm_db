@@ -59,7 +59,7 @@ const ManageStatus = () => {
       const token = localStorage.getItem("token");
       const userId = selectedUser;
        const response = await axios.put(
-         `${process.env.REACT_APP_API_BASE_URL}/users/${userId}/status`,
+         `${process.env.REACT_APP_API_BASE_URL}/api/users/${userId}/status`,
         {
           status: bulkStatus.value
         },
@@ -222,4 +222,4 @@ const ManageStatus = () => {
   );
 };
 
-export default ManageStatus;
+export default ManageStatus;

@@ -41,11 +41,13 @@ export default function CallerReport() {
       try {
         let endpoint;
         if (role === "admin") {
-            endpoint = `${process.env.REACT_APP_API_BASE_URL}/users`;
+            endpoint = `${process.env.REACT_APP_API_BASE_URL}/api/users`;
         } else if (role === "manager") {
-            endpoint = `${process.env.REACT_APP_API_BASE_URL}/managers/teams/${storedUser.id}`;
+            endpoint = `${process.env.REACT_APP_API_BASE_URL}/api/managers/teams/${storedUser.id}`;
         } else {
-            endpoint = `${process.env.REACT_APP_API_BASE_URL}/users/team/${storedUser.id}`;
+            // Callers and field employees only see their own report.
+            setUsers([{ value: storedUser.id, label: storedUser.name, email: storedUser.email }]);
+            return;
         }
 
         const response = await fetch(endpoint, {
@@ -320,4 +322,4 @@ export default function CallerReport() {
       </div>
     </div>
   );
-}
+}

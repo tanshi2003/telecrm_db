@@ -65,7 +65,7 @@ router.post(
 router.get("/", roleMiddleware(['admin', 'user', 'caller', 'manager', 'field_employee']), leadController.getLeads);
 
 // 🔍 Get lead by ID
-router.get("/:id", roleMiddleware(['admin', 'user', 'caller', 'field_employee']), leadController.getLeadById);
+router.get("/:id", roleMiddleware(['admin', 'user', 'caller', 'field_employee', 'manager']), leadController.getLeadById);
 
 // ✏️ Update a lead
 router.put(

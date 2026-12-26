@@ -80,7 +80,7 @@ const UpdateCampaign = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.put(
-        `${process.env.REACT_APP_API_BASE_URL}/campaigns/${editForm.id}`,
+        `${process.env.REACT_APP_API_BASE_URL}/api/campaigns/${editForm.id}`,
         editForm,
         { headers: { Authorization: `Bearer ${token}` } }
       );

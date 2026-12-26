@@ -9,34 +9,41 @@ router.get('/:caller_id', (req, res) => {
     return res.status(400).json({ success: false, message: 'Invalid caller ID' });
   }
 
+  // Counted from the calls table, so it does not depend on a separate stats table.
   db.query(
-    `SELECT * FROM monthly_caller_stats
-     WHERE caller_id = ? AND call_month = DATE_FORMAT(CURRENT_DATE(), '%Y-%m')
-     LIMIT 1`,
-    [callerId],
+    `SELECT
+        COUNT(*) AS total_calls,
+        COALESCE(SUM(status = 'completed'), 0) AS completed_calls,
+        COALESCE(SUM(status IN ('missed', 'no-answer')), 0) AS missed_calls,
+        COUNT(DISTINCT CASE WHEN disposition = 'interested' THEN lead_id END) AS interested_leads,
+        COALESCE(SUM(duration), 0) AS total_seconds,
+        COALESCE(AVG(duration), 0) AS average_seconds,
+        (SELECT name FROM users WHERE id = ?) AS caller_name
+     FROM calls
+     WHERE caller_id = ? AND created_at >= DATE_FORMAT(CURRENT_DATE(), '%Y-%m-01')`,
+    [callerId, callerId],
     (err, rows) => {
       if (err) {
-        console.error('monthly_caller_stats query failed:', err.code, err.message);
+        console.error('monthly caller stats query failed:', err.code, err.message);
         return res.status(500).json({ success: false, message: 'Unable to fetch caller stats' });
       }
-      if (!rows.length) {
-        return res.json({
-          success: true,
-          data: {
-            caller_id: callerId,
-            caller_name: null,
-            total_calls: 0,
-            completed_calls: 0,
-            missed_calls: 0,
-            total_hours: 0,
-            completion_rate: 0,
-            interested_leads: 0,
-            conversion_rate: 0,
-            avg_call_duration_minutes: 0
-          }
-        });
-      }
-      return res.json({ success: true, data: rows[0] });
+      const row = rows[0];
+      const total = Number(row.total_calls);
+      const completed = Number(row.completed_calls);
+      return res.json({
+        success: true,
+        data: {
+          caller_id: callerId,
+          caller_name: row.caller_name,
+          total_calls: total,
+          completed_calls: completed,
+          missed_calls: Number(row.missed_calls),
+          interested_leads: Number(row.interested_leads),
+          completion_rate: `${total ? Math.round((completed / total) * 100) : 0}%`,
+          total_hours: `${(Number(row.total_seconds) / 3600).toFixed(1)}h`,
+          avg_call_duration_minutes: `${(Number(row.average_seconds) / 60).toFixed(1)} mins`
+        }
+      });
     }
   );
 });

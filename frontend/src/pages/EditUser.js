@@ -20,23 +20,23 @@ const EditUser = () => {
         const headers = { Authorization: `Bearer ${token}` };
 
         // Fetch user details
-        const userResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/users/${id}`, { headers });
+        const userResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/api/users/${id}`, { headers });
         setUser(userResponse.data.data);
 
         // Fetch all leads
-        const leadsResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/leads`, { headers });
+        const leadsResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/api/leads`, { headers });
         setLeads(leadsResponse.data.data || []);
 
         // Fetch all campaigns
-        const campaignsResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/campaigns`, { headers });
+        const campaignsResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/api/campaigns`, { headers });
         setCampaigns(campaignsResponse.data.data || []);
 
         // Fetch user's assigned leads
-        const userLeadsResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/users/${id}/leads`, { headers });
+        const userLeadsResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/api/users/${id}/leads`, { headers });
         setSelectedLeads(userLeadsResponse.data.data || []);
 
         // Fetch user's assigned campaigns
-        const userCampaignsResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/users/${id}/campaigns`, { headers });
+        const userCampaignsResponse = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/api/users/${id}/campaigns`, { headers });
         setSelectedCampaigns(userCampaignsResponse.data.data || []);
 
         setLoading(false);
@@ -74,7 +74,7 @@ const EditUser = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        `${process.env.REACT_APP_API_BASE_URL}/users/${id}`,
+        `${process.env.REACT_APP_API_BASE_URL}/api/users/${id}`,
         {
           ...user,
           assigned_leads: selectedLeads,
@@ -184,4 +184,4 @@ const EditUser = () => {
   );
 };
 
-export default EditUser; 
+export default EditUser; 

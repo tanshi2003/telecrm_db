@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import api from '../config/api';
-import axios from "axios";
 import BackButton from "../components/BackButton";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -123,7 +122,7 @@ const ManageCampaigns = () => {
   const handleUpdateCampaign = async () => {
     const submitData = { ...formData, lead_count: formData.leads.length.toString() };
     try {
-       await axios.put(`/campaigns/${editId}`, submitData);
+       await api.put(`/campaigns/${editId}`, submitData);
       resetForm();
       setSuccessMessage("Campaign updated successfully!");
     } catch (error) {

@@ -46,7 +46,7 @@ const ViewLeads = () => {
 
       // Fetch team members
       const usersResponse = await axios.get(
-         `${process.env.REACT_APP_API_BASE_URL}/managers/${storedUser.id}/team-members`, 
+         `${process.env.REACT_APP_API_BASE_URL}/api/managers/${storedUser.id}/team-members`, 
         {
           headers: { Authorization: `Bearer ${token}` }
         }
@@ -219,4 +219,4 @@ export const AssignLeadsButton = () => {
   );
 };
 
-export default ViewLeads;
+export default ViewLeads;

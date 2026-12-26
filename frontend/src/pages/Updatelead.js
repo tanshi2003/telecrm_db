@@ -78,11 +78,11 @@ const Updatelead = () => {
       try {
         const token = localStorage.getItem("token");
         const storedUser = JSON.parse(localStorage.getItem("user"));
-        let endpoint = `${process.env.REACT_APP_API_BASE_URL}/users`;
+        let endpoint = `${process.env.REACT_APP_API_BASE_URL}/api/users`;
         
         // If user is a manager, only fetch their team members
         if (storedUser?.role === "manager") {
-           endpoint = `${process.env.REACT_APP_API_BASE_URL}/users?managerId=${storedUser.id}`;
+           endpoint = `${process.env.REACT_APP_API_BASE_URL}/api/users?managerId=${storedUser.id}`;
         }
 
         const response = await axios.get(endpoint, {
@@ -138,7 +138,7 @@ const Updatelead = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        `${process.env.REACT_APP_API_BASE_URL}/leads/${editForm.id}`,
+        `${process.env.REACT_APP_API_BASE_URL}/api/leads/${editForm.id}`,
         editForm,
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -411,4 +411,4 @@ const Updatelead = () => {
   );
 };
 
-export default Updatelead;
+export default Updatelead;
