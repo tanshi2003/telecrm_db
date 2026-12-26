@@ -34,9 +34,9 @@ export default function App() {
     return false;
   }, []);
 
-  // The Call button in TeleCRM sends the number here.
+  // Android gives only the site's origin here, not the full address.
   const onMessage = ({ nativeEvent }) => {
-    if (!nativeEvent.url?.startsWith(SITE)) return;
+    if (!nativeEvent.url?.startsWith('https://tanshi2003.github.io')) return;
     let message;
     try { message = JSON.parse(nativeEvent.data); } catch { return; }
     if (message?.type === 'call' && /^\+?\d{3,15}$/.test(message.number)) openOutside(`tel:${message.number}`);

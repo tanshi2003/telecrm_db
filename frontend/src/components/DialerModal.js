@@ -105,7 +105,7 @@ const DialerModal = ({ leads = [], initialLead = null, onClose }) => {
           <>
             {onPhone ? (<>
               <button type="button" onClick={() => openPhoneDialer(dial)} className="w-full p-3 mb-3 font-semibold text-green-700 bg-green-50 rounded">
-                Call {dial} again
+                Open dialer for {dial}
               </button>
               {!isApp() && (
                 <button type="button" onClick={() => { setUseOtherPhone(true); sendToPhone(); }} className="w-full mb-3 text-sm font-medium text-blue-700 underline">

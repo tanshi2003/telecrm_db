@@ -17,10 +17,8 @@ export const isApp = () => Boolean(window.ReactNativeWebView);
 // Only phones can place a call themselves; computers show a QR code instead.
 export const canDial = () => isApp() || /android|iphone|ipad|mobile/i.test(navigator.userAgent);
 
-export const openPhoneDialer = (number) => {
-  if (isApp()) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'call', number }));
-  else window.location.href = `tel:${number}`;
-};
+// In a browser and in the TeleCRM app, a tel: link hands the number to the phone's own dialer.
+export const openPhoneDialer = (number) => { window.location.href = `tel:${number}`; };
 
 // Saves the call and returns its id, so the result can be added after hanging up.
 export const recordCall = async (number, leadId) => {
