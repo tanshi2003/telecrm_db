@@ -117,6 +117,10 @@ router.post('/initiate', async (req, res) => {
     console.log('\n=== Starting New Call ===');
     const { to, from, leadId } = req.body;
     const callerId = req.user.id;
+
+    if (!leadId) {
+        return res.status(400).json({ success: false, message: 'Choose a lead before saving a call' });
+    }
     
     try {        // Insert initial call record
         const [result] = await db.promise().query(
@@ -126,6 +130,7 @@ router.post('/initiate', async (req, res) => {
         );
         
         // Log the call activity
+        // The call is already saved, so a failed activity entry must not fail the request.
         await Activity.logActivity(
             callerId,
             req.user.role,
@@ -134,7 +139,7 @@ router.post('/initiate', async (req, res) => {
             'call',
             result.insertId,
             null
-        );
+        ).catch(() => {});
 
         // Additional call handling logic here...
         
@@ -175,7 +180,7 @@ router.put('/:callId/status', async (req, res) => {
             'call',
             callId,
             null
-        );
+        ).catch(() => {});
 
         res.json({
             success: true,
@@ -191,4 +196,4 @@ router.put('/:callId/status', async (req, res) => {
     }
 });
 
-module.exports = router;
+module.exports = router;

@@ -53,7 +53,7 @@ const DialerModal = ({ leads = [], initialLead = null, onClose }) => {
       await recordResult(id, result);
       onClose();
     } catch (error) {
-      setMessage(error.response?.data?.message || 'The result was not saved. Check your internet and try again.');
+      setMessage(error.response ? 'The server could not save this call. Try again in a minute.' : 'The result was not saved. Check your internet and try again.');
       setSaving(false);
     }
   };

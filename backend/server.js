@@ -218,11 +218,35 @@ const schemaBootstrap = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
 ];
 
+// A partly imported database can have tables whose id does not number itself, so every insert fails.
+// This restores the numbering. It never deletes or changes existing rows.
+const repairIds = async () => {
+    const tables = ['activity_logs', 'admins', 'calls', 'call_logs', 'campaigns', 'campaign_users', 'exotel_config', 'leads', 'users'];
+    for (const table of tables) {
+        try {
+            const [[column]] = await db.promise().query(`SHOW COLUMNS FROM \`${table}\` LIKE 'id'`);
+            if (!column || column.Extra.includes('auto_increment')) continue;
+            if (column.Key !== 'PRI') {
+                const [[ids]] = await db.promise().query(`SELECT COUNT(*) AS total, COUNT(DISTINCT id) AS different, SUM(id = 0) AS zeros FROM \`${table}\``);
+                if (ids.total !== ids.different || Number(ids.zeros) > 0) {
+                    console.error(`Cannot repair ${table}: some rows share an id or have id 0. Fix those rows first.`);
+                    continue;
+                }
+            }
+            await db.promise().query(`ALTER TABLE \`${table}\` MODIFY id INT NOT NULL AUTO_INCREMENT${column.Key === 'PRI' ? '' : ', ADD PRIMARY KEY (id)'}`);
+            console.info(`Repaired id numbering on ${table}.`);
+        } catch (err) {
+            console.error(`Could not repair ${table}:`, err.message);
+        }
+    }
+};
+
 (async () => {
     try {
         for (const statement of schemaBootstrap) {
             await db.promise().query(statement);
         }
+        await repairIds();
         // Add the legacy model field safely for databases created before this bootstrap.
         const [workingHoursColumn] = await db.promise().query("SHOW COLUMNS FROM users LIKE 'working_hours'");
         if (workingHoursColumn.length === 0) {
@@ -261,4 +285,4 @@ app.use((err, req, res, next) => {
         message: err.message || "Internal Server Error",
         data: null
     });
-});
+});
