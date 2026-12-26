@@ -1,15 +1,18 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
 const BackButton = () => {
   const navigate = useNavigate();
 
   return (
     <button
-      onClick={() => navigate(-1)} // Navigate back
-      className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700"
+      type="button"
+      onClick={() => navigate(-1)}
+      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 text-sm font-semibold shadow-sm"
     >
-      Back
+      <ArrowLeft size={15} />
+      <span>Back</span>
     </button>
   );
 };

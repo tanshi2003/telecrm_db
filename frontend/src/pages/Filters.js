@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import Filters from "../components/Filters";
-import Sidebar from "../components/Sidebar"; // Import Sidebar
 import BackButton from "../components/BackButton";
 import axios from "axios";
 
@@ -127,7 +126,6 @@ const AdminFiltersPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 flex">
-      <Sidebar />
       <div className="flex-1 ml-64 mt-16 p-6">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Filters</h1>

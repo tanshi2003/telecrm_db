@@ -10,8 +10,6 @@ import React, { useEffect, useState, useContext } from "react";
 //   FaStar,
 //   FaRegStar,
 // } from "react-icons/fa";
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
 import { AuthContext } from "../context/AuthContext";
 import BackButton from "../components/BackButton";
 
@@ -57,11 +55,7 @@ const Updatelead = () => {
     const fetchLeads = async () => {
       try {
         const token = localStorage.getItem("token");
-<<<<<<< HEAD
-        const response = await api.get(`${BASE_URL}/leads`, {
-=======
         const response = await api.get(`${BASE_URL}/api/leads`, {
->>>>>>> 903eabc (All set)
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.data?.data) {
@@ -109,11 +103,7 @@ const Updatelead = () => {
     if (!window.confirm("Are you sure you want to delete this lead?")) return;
     try {
       const token = localStorage.getItem("token");
-<<<<<<< HEAD
-      await api.delete(`${BASE_URL}/leads/${leadId}`, {
-=======
       await api.delete(`${BASE_URL}/api/leads/${leadId}`, {
->>>>>>> 903eabc (All set)
         headers: { Authorization: `Bearer ${token}` },
       });
       const updatedLeads = leads.filter((lead) => lead.id !== leadId);
@@ -173,10 +163,8 @@ const Updatelead = () => {
 
   return (
     <div className="flex min-h-screen bg-white font-sans text-gray-800">
-      <Sidebar role={user?.role || "admin"} />
-      <div className="ml-64 flex-grow">
-        <Navbar />
-        <div className="flex h-[calc(100vh-4rem)] mt-16">
+      <div className="flex-grow">
+        <div className="flex h-[calc(100vh-4rem)]">
           {/* Lead List */}
           <div className="w-1/3 bg-gray-50 p-4 overflow-y-auto border-r">
             <div className="flex items-center justify-between mb-4">

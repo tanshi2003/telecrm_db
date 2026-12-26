@@ -1,8 +1,10 @@
 // db.js
+const path = require("path");
 const mysql = require("mysql2");
 const dotenv = require("dotenv");
 
 dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 // Create a connection pool using Clever Cloud credentials
 const db = mysql.createPool({

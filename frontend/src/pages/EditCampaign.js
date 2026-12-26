@@ -1,8 +1,6 @@
 import React, { useEffect, useState, useContext, useRef } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
 import { AuthContext } from "../context/AuthContext";
 import BackButton from "../components/BackButton";
 
@@ -129,11 +127,9 @@ const EditCampaign = () => {
 
   return (
     <div className="flex min-h-screen bg-white font-sans text-gray-800">
-      <Sidebar role={user?.role || "admin"} />
-      <div className="ml-64 flex-grow">
-        <Navbar />
+      <div className="flex-grow">
         {/* Add BackButton and title */}
-        <div className="flex justify-between items-center p-4 mt-16 mb-2">
+        <div className="flex justify-between items-center p-4 mb-2">
           <h1 className="text-2xl font-bold text-gray-800">Edit Campaign</h1>
           <BackButton />
         </div>

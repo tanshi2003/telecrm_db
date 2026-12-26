@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import Sidebar from "../components/Sidebar";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../components/BackButton";
 import Select from 'react-select';
@@ -183,7 +182,6 @@ export default function CallReport() {
 
   return (
     <div className="flex min-h-screen overflow-hidden bg-gradient-to-br from-blue-900 to-blue-300">
-      <Sidebar user={user} />
       <div className="flex-grow ml-64 mt-16 p-2 bg-gray-100">
         <div className="flex justify-between items-center px-8 py-4">
           <h1 className="text-2xl font-bold text-gray-800">Calls Report</h1>

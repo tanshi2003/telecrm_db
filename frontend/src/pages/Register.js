@@ -3,8 +3,6 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "bootstrap/dist/css/bootstrap.min.css";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 
 function AddUser() {
@@ -142,13 +140,11 @@ function AddUser() {
   const containerStyle = {
     flex: 1,
     padding: "2rem",
-    marginLeft: "250px", // sidebar space
-    marginTop: "64px",   // Adjusted margin-top to match navbar height
-    backgroundColor: "#f3f4f6", // Light gray background
-    minHeight: "calc(100vh - 64px)", // Subtract navbar height
+    backgroundColor: "var(--crm-page)",
+    minHeight: "calc(100vh - var(--crm-topbar))",
     position: "relative",
     zIndex: 1,
-    overflow: "auto"     // Add scroll if content is too long
+    overflow: "auto"
   };
 
   const headerStyle = {
@@ -203,9 +199,7 @@ function AddUser() {
   };
 
   return (
-    <div className="d-flex">
-      <Sidebar />
-      
+    <div className="flex min-h-screen">
       <div style={containerStyle}>
         <div className="flex justify-between items-center mb-6" style={headerStyle}>
           <h1 className="text-2xl font-bold">Register User</h1>

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 import { getTeamById } from "../services/managerService";
 import { Users, Mail } from "lucide-react";
@@ -32,7 +31,6 @@ const ViewTeam = () => {
   if (loading) {
     return (
       <div className="flex min-h-screen">
-        <Sidebar />
         <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
           <div className="flex justify-center items-center h-full">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
@@ -45,7 +43,6 @@ const ViewTeam = () => {
   if (error) {
     return (
       <div className="flex min-h-screen">
-        <Sidebar />
         <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
           <div className="text-red-500 text-center">{error}</div>
         </div>
@@ -56,7 +53,6 @@ const ViewTeam = () => {
   if (!team) {
     return (
       <div className="flex min-h-screen">
-        <Sidebar />
         <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
           <div className="text-center text-gray-600">Team not found</div>
         </div>
@@ -66,7 +62,6 @@ const ViewTeam = () => {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Team Details</h1>

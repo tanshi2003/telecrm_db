@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { getUnassignedLeads, getUsers, assignLeads } from '../services/managerService';
 import { Search, X, UserPlus, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import Sidebar from '../components/Sidebar';
 
 const LeadAssignment = () => {
   const [unassignedLeads, setUnassignedLeads] = useState([]);
@@ -80,9 +79,6 @@ const LeadAssignment = () => {
 
   return (
     <div className="relative flex min-h-screen">
-      {/* Sidebar */}
-      {user && <Sidebar user={user} />}
-
       {/* Main Content */}
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">        {/* Header with Back Button */}
         <div className="mb-6 flex justify-between items-center">

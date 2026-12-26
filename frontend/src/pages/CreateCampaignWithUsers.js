@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import Sidebar from '../components/Sidebar';
-import Navbar from '../components/Navbar';
 import { useNavigate } from 'react-router-dom';
 
 
@@ -278,12 +276,8 @@ const CreateCampaignWithUsers = ({ onSuccess, onClose }) => {
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      {user && <Sidebar user={user} />}
-      <div className="flex-grow ml-64 relative">
-        <div className="fixed top-0 right-0 left-64 z-50">
-          <Navbar />
-        </div>
-        <div className="pt-16 flex justify-center items-center min-h-[calc(100vh-64px)]">
+      <div className="flex-grow relative">
+        <div className="p-6 flex justify-center items-center min-h-[calc(100vh-68px)]">
           <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-xl">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-800">Create Campaign & Assign Users</h2>

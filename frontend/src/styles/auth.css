@@ -1,17 +1,8 @@
-/* General Layout */
-html, body {
-  height: 100%;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #101010; /* Light background for contrast */
-  margin: 0;
-  padding: 0;
-}
-
-/* Authentication Container */
+/* Authentication Container (scoped so it never overrides global html/body) */
 .auth-container {
-  background: linear-gradient(to right, #1e3a8a, #cbd5e0, white);
+  background: linear-gradient(135deg, #f7faff 0%, #ffffff 58%, #f4f8ff 100%);
   text-align: center;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--crm-topbar));
   display: flex;
   flex-direction: column;
   align-items: center;

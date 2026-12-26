@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import api from '../config/api';
 import axios from "axios";
-import Sidebar from "../components/Sidebar"; // Import Sidebar
 import { FaUser } from "react-icons/fa"; // Import icons
 
 const SearchPage = () => {
@@ -110,9 +109,6 @@ const SearchPage = () => {
 
   return (
     <div className="flex">
-      {/* Sidebar */}
-      <Sidebar />
-
       {/* Main Content */}
       <div className="flex-1 ml-64 mt-16 p-6 bg-gray-50 min-h-screen flex gap-6">
         {/* Left Section: Search and Results */}

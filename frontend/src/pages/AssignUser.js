@@ -1,8 +1,6 @@
 import React, { useEffect, useState, useContext } from "react";
 import axios from "axios";
 // import { useNavigate } from "react-router-dom";
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
 import { AuthContext } from "../context/AuthContext";
 import BackButton from "../components/BackButton";
 
@@ -158,9 +156,7 @@ const AssignUser = () => {
 
   return (
     <div className="flex min-h-screen bg-white font-sans text-gray-800">
-      <Sidebar role={user?.role || "admin"} />
-      <div className="ml-64 flex-grow">
-        <Navbar />
+      <div className="flex-grow">
         {/* BackButton at the top, like other pages */}
         <div className="flex items-center justify-between mt-4 mb-2 px-6">
           <BackButton />

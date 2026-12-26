@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 import { FaPhone } from "react-icons/fa";
 
@@ -126,7 +125,7 @@ const AddLead = () => {
 
   return (
     <div className="flex min-h-screen overflow-hidden">
-      <Sidebar />      <div className="flex-grow bg-gray-100 ml-64 mt-16 p-6">
+      <div className="flex-grow bg-gray-100 ml-64 mt-16 p-6">
         <div className="flex justify-between items-start mb-6">
           <h1 className="text-3xl font-bold text-gray-900">Add New Lead</h1>
           <BackButton />

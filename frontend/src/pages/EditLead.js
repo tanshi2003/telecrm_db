@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
 import BackButton from "../components/BackButton";
 import axios from "axios";
 
@@ -142,13 +140,8 @@ const EditLead = () => {
 
   return (
     <div className="flex min-h-screen overflow-hidden">
-      {/* Sidebar */}
-      <Sidebar user={user} />
-
       {/* Main Content */}
-      <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
-        {/* Navbar */}
-        <Navbar />
+      <div className="flex-grow bg-gray-100 p-6">
 
         {/* Edit Lead Form */}
         <div className="bg-white p-6 rounded-lg shadow-md">

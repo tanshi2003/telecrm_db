@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Sidebar from "../components/Sidebar";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   FaPhoneVolume,
@@ -172,7 +171,6 @@ export default function CallerReport() {
 
   return (
     <div className="flex min-h-screen overflow-hidden bg-gradient-to-br from-blue-900 to-blue-300">
-      <Sidebar user={user} />
       <div className="flex-grow ml-64 mt-16 p-2 bg-gray-100">
         <div className="flex justify-between items-center px-4 py-2 mt-4">
           <h1 className="text-xl font-bold text-gray-800">Leaderboard</h1>

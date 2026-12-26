@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import api from '../config/api';
 import axios from "axios";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -144,8 +143,6 @@ const ManageCampaigns = () => {
 
   return (
     <div className="flex">
-      <Sidebar user={{ name: "Admin", role: "admin" }} />
-
       <div className="flex-1 ml-64 mt-16 p-6 bg-gray-100 min-h-screen">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold">Create Campaigns</h1>

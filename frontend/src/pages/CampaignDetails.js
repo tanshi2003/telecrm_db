@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import Sidebar from '../components/Sidebar';
 import { useNavigate } from 'react-router-dom';
 import { FaBullhorn } from "react-icons/fa"; // added icon
 import { BASE_URL } from '../config/api'
@@ -31,7 +30,6 @@ const CampaignDetails = () => {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar user={user} />
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold">Campaign Details</h1>

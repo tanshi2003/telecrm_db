@@ -1,6 +1,5 @@
 
 import React, { useEffect, useState } from "react";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 import { format, parseISO } from 'date-fns';
 import { 
@@ -10,7 +9,6 @@ import {
     FaSearch, FaCalendarAlt, FaUser
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import Navbar from "../components/Navbar";
 
 const roleColors = {
     'manager': 'bg-blue-100 text-blue-800 border-blue-200',
@@ -234,8 +232,7 @@ const Activities = () => {
     if (loading) {
         return (
             <div className="flex min-h-screen bg-gray-50">
-                <Sidebar user={user} />
-                <div className="flex-1 ml-64">
+                <div className="flex-1">
                     <div className="flex items-center justify-center h-screen">
                         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
                     </div>
@@ -246,9 +243,7 @@ const Activities = () => {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-            <Navbar />
-            <Sidebar user={user} />
-            <div className="lg:ml-64 pt-16">
+            <div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                     {/* Header Section */}
                     <div className="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-100">

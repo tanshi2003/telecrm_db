@@ -2,8 +2,6 @@ import api from '../config/api';
 import { BASE_URL } from '../config/api'
 import React, { useEffect, useState } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
 
 
 const Viewlead = () => {
@@ -29,11 +27,7 @@ const Viewlead = () => {
     const fetchUsers = async () => {
       try {
         const token = localStorage.getItem("token");
-<<<<<<< HEAD
-        const response = await api.get(`${BASE_URL}/users`, {
-=======
         const response = await api.get(`${BASE_URL}/api/users`, {
->>>>>>> 903eabc (All set)
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.data?.data) {
@@ -52,11 +46,7 @@ const Viewlead = () => {
       const fetchLead = async () => {
         try {
           const token = localStorage.getItem("token");
-<<<<<<< HEAD
-           const response = await api.get(`${BASE_URL}/leads/${id}`, {
-=======
            const response = await api.get(`${BASE_URL}/api/leads/${id}`, {
->>>>>>> 903eabc (All set)
             headers: { Authorization: `Bearer ${token}` },
           });
           if (response.data) {
@@ -72,13 +62,8 @@ const Viewlead = () => {
 
   return (
     <div className="flex min-h-screen overflow-hidden">
-      {/* Sidebar */}
-      <Sidebar user={user} />
-
       {/* Main Content */}
-      <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
-        {/* Navbar */}
-        <Navbar />
+      <div className="flex-grow bg-gray-100 p-6">
 
         {/* Lead Details */}
         <div className="bg-white p-6 rounded-lg shadow-md relative">

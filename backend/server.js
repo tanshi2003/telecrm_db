@@ -42,8 +42,7 @@ console.log = (...args) => {
 // CORS FIRST — before routes. Keep existing configured origins and allow GitHub Pages.
 const allowedOrigins = new Set([
     ...(process.env.CORS_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
-    'https://tanshi2003.github.io',
-    'https://telecrmio.netlify.app'
+    'https://tanshi2003.github.io'
 ]);
 
 app.use(cors({

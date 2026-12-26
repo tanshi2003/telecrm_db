@@ -89,10 +89,10 @@ function Login() {
   };
 
   return (
-    <div className="bg-gradient-to-r from-white via-blue-100 to-white min-h-screen flex flex-col text-black">
+    <div className="auth-container min-h-screen flex flex-col text-black">
       {/* Login Form Container */}
-      <div className="flex-grow flex items-center justify-center py-20">
-        <div className="bg-white p-10 rounded-lg shadow-lg w-full max-w-md">
+      <div className="flex-grow flex items-center justify-center py-12 px-4 w-full">
+        <div className="bg-white p-8 sm:p-10 rounded-xl shadow-lg border border-slate-200 w-full max-w-md text-left">
           <h2 className="text-3xl font-extrabold text-center mb-6">Login</h2>
           <form onSubmit={handleLogin}>
             {/* Display Error Message */}

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Cell, ResponsiveContainer, Legend } from "recharts";
-import Sidebar from "../components/Sidebar";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../components/BackButton";
 
@@ -149,7 +148,6 @@ export default function LeadsChartReport() {
 
   return (
     <div className="flex min-h-screen bg-gray-50">
-      <Sidebar user={user} />
       <div className="flex-grow ml-64 mt-16 p-4 bg-gray-100">
         {/* Header Section */}
         <div className="flex justify-between items-center mb-6">

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 
 const EditUser = () => {
@@ -99,7 +98,6 @@ const EditUser = () => {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Edit User</h1>

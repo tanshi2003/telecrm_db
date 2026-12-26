@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Sidebar from "../components/Sidebar";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import BackButton from "../components/BackButton"; // Import BackButton
@@ -50,7 +49,6 @@ const Tasks = () => {
 
   return (
     <div className="relative flex min-h-screen">
-      <Sidebar />
       <div className="flex-grow p-6 bg-gray-100 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold">Your Tasks</h1>

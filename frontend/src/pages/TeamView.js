@@ -1,7 +1,6 @@
 import api from '../config/api';
 import { BASE_URL } from '../config/api'
 import React, { useEffect, useState, useCallback } from "react";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 import { Users, Phone, Mail, MapPin, Calendar, Activity, Briefcase, Clock } from "lucide-react";
 import { getTeams } from "../services/managerService";
@@ -58,11 +57,7 @@ const TeamView = () => {
   const handleUserClick = async (member) => {
     try {
       const token = localStorage.getItem('token');
-<<<<<<< HEAD
-      const response = await api.get(`${BASE_URL}/leads/user/${member.id}/lead-counts`, {
-=======
       const response = await api.get(`${BASE_URL}/api/leads/user/${member.id}/lead-counts`, {
->>>>>>> 903eabc (All set)
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -213,7 +208,6 @@ const TeamView = () => {
 
   if (loading) return (
     <div className="flex min-h-screen">
-      <Sidebar />
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-center items-center h-full">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -224,7 +218,6 @@ const TeamView = () => {
 
   if (error) return (
     <div className="flex min-h-screen">
-      <Sidebar />
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="text-red-500 text-center">{error}</div>
       </div>
@@ -233,7 +226,6 @@ const TeamView = () => {
 
   if (!teamData || teamData.length === 0) return (
     <div className="flex min-h-screen">
-      <Sidebar />
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Team Structure</h1>
@@ -248,7 +240,6 @@ const TeamView = () => {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Team Structure</h1>

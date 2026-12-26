@@ -2,8 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { PlusCircle, Users, BarChart2, FileText, X, Calendar, Target, Mail, Phone } from 'lucide-react';
-import Sidebar from '../components/Sidebar';
-import Navbar from '../components/Navbar';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -232,9 +230,7 @@ const CampaignManagement = () => {
   // );
   if (error) return (
     <div className="flex min-h-screen">
-      <Sidebar user={user} />
-      <div className="flex-grow bg-gray-100 ml-64">
-        <Navbar />
+      <div className="flex-grow bg-gray-100">
         <div className={`text-center mt-4 p-4 ${error.type === 'success' ? 'text-green-500' : 'text-red-500'}`}>
           {error.message}
         </div>
@@ -351,15 +347,9 @@ const CampaignManagement = () => {
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      {/* Sidebar */}
-      {user && <Sidebar user={user} />}
-
       {/* Main Content */}
-      <div className="flex-grow ml-64 relative">
-        <div className="fixed top-0 right-0 left-64 z-50">
-          <Navbar />
-        </div>
-        <div className="pt-16">
+      <div className="flex-grow relative">
+        <div>
           <div className="p-6">
             <div className="flex justify-between items-center mb-6">              <div>
                 <h1 className="text-2xl font-bold text-gray-800">Campaign Management</h1>

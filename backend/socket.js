@@ -10,7 +10,6 @@ function initializeSocket(server) {
   const allowedOrigins = new Set([
     ...(process.env.CORS_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
     'https://tanshi2003.github.io',
-    'https://telecrmio.netlify.app',
     'http://localhost:3000'
   ]);
 

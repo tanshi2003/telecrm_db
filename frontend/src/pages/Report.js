@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import Sidebar from "../components/Sidebar";
 import { FaChartLine, FaPhoneVolume, FaClipboardList } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import BackButton from "../components/BackButton";
@@ -25,7 +24,6 @@ const Reports = () => {
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      <Sidebar user={user} />
       <div className="flex-1 p-8 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Reports</h1>

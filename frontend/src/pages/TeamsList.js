@@ -1,7 +1,6 @@
 import api from '../config/api';
 import { BASE_URL } from '../config/api'
 import React, { useEffect, useState, useCallback } from "react";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 import {Phone, Mail, Calendar, MapPin, Activity, Briefcase, Clock } from "lucide-react";
 import { getTeams } from "../services/managerService";
@@ -216,7 +215,6 @@ const TeamsList = () => {
   if (loading) {
     return (
       <div className="flex min-h-screen bg-white">
-        <Sidebar />
         <div className="flex-1 ml-64 mt-16 p-8">
           <div className="flex justify-center items-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
@@ -229,7 +227,6 @@ const TeamsList = () => {
   if (error) {
     return (
       <div className="flex min-h-screen bg-white">
-        <Sidebar />
         <div className="flex-1 ml-64 mt-16 p-8">
           <div className="text-red-600">{error}</div>
         </div>
@@ -239,7 +236,6 @@ const TeamsList = () => {
 
   return (
     <div className="flex min-h-screen bg-white">
-      <Sidebar />
       <div className="flex-1 ml-64 mt-16 p-8">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">

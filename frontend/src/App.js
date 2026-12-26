@@ -47,7 +47,6 @@ import CampaignManagement from "./pages/CampaignManagement";
 import CreateCampaignWithUsers from "./pages/CreateCampaignWithUsers";
 import CampaignDetails from "./pages/CampaignDetails";
 import "./styles/global.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { Toaster } from 'react-hot-toast';
 import AddLead from "./pages/AddLead";
 import CallReport from "./pages/CallReport"; // Add this import
@@ -64,9 +63,11 @@ function ScrollToTop() {
 
 // Wrap the main app content in this component to handle route changes
 const AppContent = () => {
-  const { user } = useContext(AuthContext);
+  const { user, isLoggedIn } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
+  const publicRoutes = ["/", "/landingpage", "/contact", "/login"];
+  const showSidebar = isLoggedIn && !publicRoutes.includes(location.pathname);
 
   // Add route change logging and handling
   useEffect(() => {
@@ -93,10 +94,10 @@ const AppContent = () => {
 
   return (
     <div className="telecrm-shell flex min-h-screen">
-      {/* Sidebar is conditionally rendered based on user login status */}
-      {user?.isLoggedIn && <Sidebar user={user} />}
-      <div className={user?.isLoggedIn ? "telecrm-content flex-grow" : "telecrm-content public-content w-full"}>
-        <Navbar />
+      <Navbar />
+      {/* Sidebar is rendered once at the shell level for authenticated workspace routes */}
+      {showSidebar && <Sidebar user={user} />}
+      <div className={showSidebar ? "telecrm-content flex-grow" : "telecrm-content public-content w-full"}>
         <AnimatePresence mode="wait">
           <Routes>
             {/* Public Routes */}

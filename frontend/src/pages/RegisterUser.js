@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import Select from "react-select";
 import ClipLoader from "react-spinners/ClipLoader";
-import Sidebar from "../components/Sidebar";
 import { FaPlus } from "react-icons/fa";
 
 const roleOptions = [
@@ -82,8 +81,6 @@ const RegisterUser = () => {
 
   return (
     <div className="relative flex min-h-screen">
-      <Sidebar user={admin} />
-
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="max-w-5xl mx-auto">
           {/* Header + Button */}

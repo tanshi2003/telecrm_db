@@ -1,34 +1,39 @@
 .footer {
-  background-color: #1e3a8a; /* Dark blue background */
-  color: white;
-  padding: 1rem 2rem; /* Reduced padding */
-  font-size: 0.9rem; /* Slightly smaller font size */
-  width: 100%; /* Ensure it spans the full width */
-  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+  background-color: #14294a;
+  color: #e2e8f0;
+  padding: 2.25rem 2rem 1.5rem;
+  font-size: 0.9rem;
+  width: 100%;
+  border-top: 1px solid #1e3a66;
 }
 
 .footer-content {
+  width: min(1160px, 100%);
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem; /* Reduced gap between sections */
+  gap: 2rem;
 }
 
 .footer-section {
   flex: 1;
-  min-width: 200px; /* Ensure sections don't shrink too much */
+  min-width: 210px;
 }
 
 .footer-section h3,
 .footer-section h4 {
-  font-size: 1.2rem; /* Reduced heading size */
-  margin-bottom: 0.5rem;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
 }
 
 .footer-section p,
 .footer-section ul {
-  margin: 0.5rem 0;
-  line-height: 1.4; /* Adjusted line height for better readability */
+  margin: 0.45rem 0;
+  line-height: 1.6;
+  color: #cbd5e1;
 }
 
 .footer-section ul {
@@ -37,59 +42,70 @@
 }
 
 .footer-section ul li {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
 }
 
 .footer-section ul li a {
-  color: white;
+  color: #cbd5e1;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 }
 
 .footer-section ul li a:hover {
-  color: #97b2f3; /* Lighter blue on hover */
+  color: #9cc2ff;
 }
 
 .footer-divider {
+  width: min(1160px, 100%);
   border: none;
-  border-top: 1px solid #2b6cb0; /* Subtle divider */
-  margin: 1rem 0;
+  border-top: 1px solid #24406e;
+  margin: 1.5rem auto 1.25rem;
 }
 
 .footer-bottom {
+  width: min(1160px, 100%);
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem; /* Smaller font size for bottom section */
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.footer-bottom p {
+  margin: 0;
 }
 
 .footer-bottom-links {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
 }
 
 .footer-bottom-links a {
-  color: white;
+  color: #cbd5e1;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 }
 
 .footer-bottom-links a:hover {
-  color: #97b2f3; /* Lighter blue on hover */
+  color: #9cc2ff;
 }
 
 .social-icons {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .social-icons a {
-  color: white;
-  font-size: 1rem; /* Adjusted icon size */
-  transition: color 0.3s ease;
+  color: #cbd5e1;
+  font-size: 1rem;
+  transition: color 0.2s ease;
 }
 
 .social-icons a:hover {
-  color: #97b2f3; /* Lighter blue on hover */
+  color: #9cc2ff;
 }

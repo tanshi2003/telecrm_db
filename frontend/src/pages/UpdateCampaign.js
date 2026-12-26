@@ -2,8 +2,6 @@ import api from '../config/api';
 import { BASE_URL } from '../config/api'
 import React, { useEffect, useState, useContext, useRef } from "react";
 import axios from "axios";
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
 import { AuthContext } from "../context/AuthContext";
 import BackButton from "../components/BackButton";
 
@@ -21,11 +19,7 @@ const UpdateCampaign = () => {
     const fetchCampaigns = async () => {
       try {
         const token = localStorage.getItem("token");
-<<<<<<< HEAD
-        const response = await api.get(`${BASE_URL}/campaigns`, {
-=======
         const response = await api.get(`${BASE_URL}/api/campaigns`, {
->>>>>>> 903eabc (All set)
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.data?.data) {
@@ -51,11 +45,7 @@ const UpdateCampaign = () => {
     if (!window.confirm("Are you sure you want to delete this campaign?")) return;
     try {
       const token = localStorage.getItem("token");
-<<<<<<< HEAD
-      await api.delete(`${BASE_URL}/campaigns/${campaignId}`, {
-=======
       await api.delete(`${BASE_URL}/api/campaigns/${campaignId}`, {
->>>>>>> 903eabc (All set)
         headers: { Authorization: `Bearer ${token}` },
       });
       const updatedCampaigns = campaigns.filter((campaign) => campaign.id !== campaignId);
@@ -132,9 +122,7 @@ const UpdateCampaign = () => {
 
   return (
     <div className="flex min-h-screen bg-white font-sans text-gray-800">
-      <Sidebar role={user?.role || "admin"} />
-      <div className="ml-64 flex-grow">
-        <Navbar />
+      <div className="flex-grow">
         {/* BackButton at the top, like other pages */}
         <div className="flex items-center justify-between mt-4 mb-2 px-6">
           <BackButton />

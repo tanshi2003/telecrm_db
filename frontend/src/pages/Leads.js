@@ -1,6 +1,5 @@
 import api from '../config/api';
 import React, { useEffect, useState } from "react";
-import Sidebar from "../components/Sidebar";
 import { useNavigate } from "react-router-dom";
 
 const Leads = () => {
@@ -85,8 +84,6 @@ const Leads = () => {
 
   return (
     <div className="flex min-h-screen overflow-hidden">
-      <Sidebar user={user} />
-
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold text-gray-800">Manage Leads</h1>

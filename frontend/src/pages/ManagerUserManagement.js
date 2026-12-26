@@ -1,6 +1,5 @@
 import api from '../config/api';
 import React, { useEffect, useState } from "react";
-import Sidebar from "../components/Sidebar";
 import { useNavigate } from 'react-router-dom';
 import BackButton from "../components/BackButton";
 import { Users, UserCheck } from "lucide-react";
@@ -79,7 +78,6 @@ const ManagerUserManagement = () => {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Team Management</h1>

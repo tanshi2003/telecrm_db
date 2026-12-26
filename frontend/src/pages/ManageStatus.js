@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import Select from "react-select";
 import { toast } from "react-hot-toast";
 import { FaCheck, FaTimes } from "react-icons/fa";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 import axios from "axios";
 
@@ -93,7 +92,6 @@ const ManageStatus = () => {
 
   return (
     <div className="relative flex min-h-screen">
-      <Sidebar />
       <main className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="max-w-7xl mx-auto bg-white rounded-md shadow-md p-6">
           <div className="flex justify-between items-center mb-6">

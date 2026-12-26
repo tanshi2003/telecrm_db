@@ -1,6 +1,5 @@
 import api from '../config/api';
 import React, { useEffect, useState, useCallback } from "react";
-import Sidebar from "../components/Sidebar";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Plus } from "lucide-react";
@@ -24,11 +23,7 @@ const ViewLeads = () => {
       }
 
       // Get leads for manager
-<<<<<<< HEAD
-      const response = await api.get(`${BASE_URL}/leads`, {
-=======
       const response = await api.get(`${BASE_URL}/api/leads`, {
->>>>>>> 903eabc (All set)
         headers: { 
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -102,11 +97,7 @@ const ViewLeads = () => {
         return;
       }
 
-<<<<<<< HEAD
-      const response = await api.delete(`${BASE_URL}/leads/${id}`, {
-=======
       const response = await api.delete(`${BASE_URL}/api/leads/${id}`, {
->>>>>>> 903eabc (All set)
         headers: { 
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -128,8 +119,6 @@ const ViewLeads = () => {
 
   return (
     <div className="flex min-h-screen overflow-hidden">
-      <Sidebar user={user} />
-
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold text-gray-800">Manage Leads</h1>

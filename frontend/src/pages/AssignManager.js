@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import Sidebar from "../components/Sidebar";
 import BackButton from "../components/BackButton";
 import { Toaster, toast } from "react-hot-toast";
 import { FaCheckCircle, FaTimes } from "react-icons/fa";
@@ -317,7 +316,6 @@ const AssignManager = () => {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
       <div className="flex-1 ml-64 mt-16 p-8 bg-gray-100">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Team Management</h1>
