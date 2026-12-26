@@ -668,7 +668,11 @@ const FieldDashboard = () => {
 
   // Update socket connection useEffect
   useEffect(() => {
-    const socket = io(BASE_URL);
+    const token = localStorage.getItem("token");
+    if (!token) return undefined;
+
+    // The server rejects any socket that connects without the login token.
+    const socket = io(BASE_URL, { auth: { token } });
     
     socket.on('connect', () => {
       console.log('Connected to socket server');
@@ -1033,4 +1037,4 @@ const FieldDashboard = () => {
   );
 };
 
-export default FieldDashboard;
+export default FieldDashboard;

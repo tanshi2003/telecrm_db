@@ -80,17 +80,17 @@ const AppContent = () => {
     if (user) {
       switch (user.role) {
         case 'field_employee':
-          window.location.pathname === '/' && navigate('/field-dashboard');
+          location.pathname === '/' && navigate('/field_employee-dashboard');
           break;
         case 'caller':
-          window.location.pathname === '/' && navigate('/caller-dashboard');
+          location.pathname === '/' && navigate('/caller-dashboard');
           break;
         default:
           // Default case: do nothing or handle unknown roles
           break;
       }
     }
-  }, [user, navigate]);
+  }, [user, navigate, location.pathname]);
 
   return (
     <div className="telecrm-shell flex min-h-screen">
@@ -108,11 +108,11 @@ const AppContent = () => {
             <Route path="/Updatelead" element={<Updatelead />} />
             
             {/* Admin/User Management Routes */}
-            <Route path="/admin/users" element={<ManageUsers />} />
-            <Route path="/admin/users/register" element={<AddUser />} />
-            <Route path="/admin/users/all-user" element={<AllUsers />} />
-            <Route path="/admin/users/manage-roles" element={<ManageRoles />} />
-            <Route path="/admin/users/manage-status" element={<ManageStatus />} />
+            <Route path="/admin/users" element={<ProtectedRoute allowedRoles={["admin"]}><ManageUsers /></ProtectedRoute>} />
+            <Route path="/admin/users/register" element={<ProtectedRoute allowedRoles={["admin"]}><AddUser /></ProtectedRoute>} />
+            <Route path="/admin/users/all-user" element={<ProtectedRoute allowedRoles={["admin"]}><AllUsers /></ProtectedRoute>} />
+            <Route path="/admin/users/manage-roles" element={<ProtectedRoute allowedRoles={["admin"]}><ManageRoles /></ProtectedRoute>} />
+            <Route path="/admin/users/manage-status" element={<ProtectedRoute allowedRoles={["admin"]}><ManageStatus /></ProtectedRoute>} />
             
             <Route
               path="/admin/users/edit/:id"
@@ -457,4 +457,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;

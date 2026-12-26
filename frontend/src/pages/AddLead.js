@@ -36,31 +36,6 @@ const AddLead = () => {
     }
   }, [navigate, role, storedUser]);
 
-  // Add at the top of your component
-  useEffect(() => {
-    const checkStorage = () => {
-      console.log('Token:', localStorage.getItem('token'));
-      console.log('User:', localStorage.getItem('user'));
-      console.log('Role:', localStorage.getItem('role'));
-    };
-
-    checkStorage();
-    // Remove this in production
-  }, []);
-
-  // Log auth state every 2 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const authData = {
-        token: localStorage.getItem('token'),
-        user: localStorage.getItem('user'),
-        role: localStorage.getItem('role')
-      };
-      console.log('Auth state:', authData);
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, []);
   // Update handleAddLead function
   const handleAddLead = async () => {
     const { name, phone_no, lead_category, status, address, notes } = leadData;
@@ -218,4 +193,4 @@ const AddLead = () => {
   );
 };
 
-export default AddLead;
+export default AddLead;

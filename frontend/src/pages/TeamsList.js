@@ -60,7 +60,7 @@ const TeamsList = () => {
   const handleUserClick = async (member) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await api.get(`/api/leads/user/${member.id}/lead-counts`, {
+      const response = await api.get(`/leads/user/${member.id}/lead-counts`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -311,4 +311,4 @@ const TeamsList = () => {
   );
 };
 
-export default TeamsList; 
+export default TeamsList; 

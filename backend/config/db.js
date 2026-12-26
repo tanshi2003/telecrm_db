@@ -8,10 +8,10 @@ dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 // Create a connection pool using Clever Cloud credentials
 const db = mysql.createPool({
-    host: process.env.DB_HOST,        // e.g., b4gnj8aucsevxum3koic-mysql.services.clever-cloud.com
-    user: process.env.DB_USER,        // e.g., udlafrrqr0lp6fue
-    password: process.env.DB_PASSWORD,// e.g., 1ofaMWhVwSPut6X8eJ1B
-    database: process.env.DB_NAME,    // e.g., b4gnj8aucsevxum3koic
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
     port: process.env.DB_PORT,        // 3306
     waitForConnections: true,
     connectionLimit: 2,

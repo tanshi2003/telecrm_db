@@ -54,7 +54,7 @@ const ManagerUserManagement = () => {
   const handleUserClick = async (user) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await api.get(`/api/leads/user/${user.id}/lead-counts`, {
+      const response = await api.get(`/leads/user/${user.id}/lead-counts`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -253,4 +253,4 @@ const ManagerUserManagement = () => {
   );
 };
 
-export default ManagerUserManagement;
+export default ManagerUserManagement;

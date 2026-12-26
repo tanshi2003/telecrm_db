@@ -40,23 +40,11 @@ function Login() {
         throw new Error("Invalid response from server.");
       }
 
-      console.log("Login successful:", {
-        token: !!token,
-        userRole,
-        user
-      });
-
       // Store user data in localStorage
       
         localStorage.setItem("user", JSON.stringify(user));
         localStorage.setItem("token", token);
         localStorage.setItem("role", userRole);
-
-      console.log("Data stored in localStorage:", {
-        storedToken: !!localStorage.getItem("token"),
-        storedRole: localStorage.getItem("role"),
-        storedUser: localStorage.getItem("user")
-      });
 
       // Update AuthContext
       login({ token, role: userRole, user });
