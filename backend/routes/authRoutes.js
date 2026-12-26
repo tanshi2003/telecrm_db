@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
 const bcrypt = require('bcrypt');
-const jwt = require('jsonwebtoken');
+const { generateToken } = require('../utils/jwt');
 const { authenticateToken } = require("../middleware/auth");
 
 // Login route
@@ -22,6 +22,12 @@ router.post('/login', (req, res) => {
         if (admins.length > 0) {
             // Admin login
             const admin = admins[0];
+            if (admin.status !== 'active') {
+                return res.status(403).json({
+                    success: false,
+                    message: 'Admin account is not active'
+                });
+            }
             bcrypt.compare(password, admin.password, (err, isMatch) => {
                 if (err) {
                     return res.status(500).json({
@@ -37,11 +43,7 @@ router.post('/login', (req, res) => {
                     });
                 }
 
-                const token = jwt.sign(
-    { id: user.id, role: user.role }, // include both id and role
-    process.env.JWT_SECRET,
-    { expiresIn: '7d' }
-);
+                const token = generateToken(admin.id, admin.role || 'admin', '7d');
 
                 // Update token and last login in database
                 db.query(
@@ -62,7 +64,7 @@ router.post('/login', (req, res) => {
                            user: {
                                id: admin.id,
                                role: 'admin',
-                               username: admin.name // or admin.username if you have that field
+                               username: admin.name
                          }
                      });
                     }
@@ -102,11 +104,7 @@ router.post('/login', (req, res) => {
                         });
                     }
 
-                    const token = jwt.sign(
-                        { id: user.id, role: user.role },
-                        process.env.JWT_SECRET,
-                        { expiresIn: '24h' }
-                    );
+                    const token = generateToken(user.id, user.role);
 
                     // Update token and last login
                     db.query(

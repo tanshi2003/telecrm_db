@@ -204,7 +204,15 @@ router.get('/unassigned-users', authenticateToken, checkManagerAccess, (req, res
 router.post('/assign-users', authenticateToken, checkManagerAccess, (req, res) => {
     const { manager_id, user_ids } = req.body;
 
-    if (!manager_id || !user_ids || !Array.isArray(user_ids) || user_ids.length === 0) {
+    if (req.user.role === 'manager' && Number(manager_id) !== Number(req.user.id)) {
+        return res.status(403).json({
+            success: false,
+            message: 'Managers can only assign users to their own team'
+        });
+    }
+
+    if (!manager_id || !user_ids || !Array.isArray(user_ids) || user_ids.length === 0 ||
+        !Number.isInteger(Number(manager_id)) || user_ids.some(id => !Number.isInteger(Number(id)) || Number(id) <= 0)) {
         return res.status(400).json({
             success: false,
             message: 'Invalid request parameters'
@@ -236,8 +244,8 @@ router.post('/assign-users', authenticateToken, checkManagerAccess, (req, res) =
         }
 
         // Update users
-        const updateQuery = 'UPDATE users SET manager_id = ? WHERE id IN (?) AND role IN ("caller", "field_employee")';
-        db.query(updateQuery, [manager_id, user_ids], (err) => {
+        const updateQuery = 'UPDATE users SET manager_id = ? WHERE id IN (?) AND role IN ("caller", "field_employee") AND (manager_id IS NULL OR manager_id = ?)';
+        db.query(updateQuery, [manager_id, user_ids, manager_id], (err, result) => {
             if (err) {
                 console.error('Database error:', err);
                 return res.status(500).json({
@@ -246,9 +254,13 @@ router.post('/assign-users', authenticateToken, checkManagerAccess, (req, res) =
                 });
             }
 
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ success: false, message: 'No eligible users found to assign' });
+            }
             res.json({
                 success: true,
-                message: 'Users assigned to manager successfully'
+                message: 'Users assigned to manager successfully',
+                affected: result.affectedRows
             });
         });
     });
@@ -259,6 +271,12 @@ router.post('/assign-leads', authenticateToken, checkManagerAccess, async (req, 
     try {
         const { userId, leadIds } = req.body;
         const managerId = req.user.id;
+
+        if (!Number.isInteger(Number(userId)) || Number(userId) <= 0 ||
+            !Array.isArray(leadIds) || leadIds.length === 0 ||
+            leadIds.some(id => !Number.isInteger(Number(id)) || Number(id) <= 0)) {
+            return res.status(400).json({ success: false, message: 'Invalid user ID or lead IDs' });
+        }
 
         // First, verify the user belongs to this manager's team
         const [userCheck] = await db.promise().query(
@@ -278,8 +296,9 @@ router.post('/assign-leads', authenticateToken, checkManagerAccess, async (req, 
             `UPDATE leads 
              SET assigned_to = ?,
                  updated_at = NOW() 
-             WHERE id IN (?) 
-             AND (assigned_to IS NULL 
+             WHERE id IN (?)
+             AND manager_id = ?
+             AND (assigned_to IS NULL
                   OR assigned_to IN (
                      SELECT id FROM (
                          SELECT u.id 
@@ -287,7 +306,7 @@ router.post('/assign-leads', authenticateToken, checkManagerAccess, async (req, 
                          WHERE u.manager_id = ?
                      ) AS subq
                   ))`,
-            [userId, leadIds, managerId]
+            [userId, leadIds, managerId, managerId]
         );
 
         res.json({
@@ -346,26 +365,26 @@ router.get('/dashboard-stats', authenticateToken, checkManagerAccess, (req, res)
     Promise.all([
         new Promise((resolve, reject) => {
             db.query(queries.totalTeamMembers, [req.user.id], (err, results) => {
-                if (err) reject(err);
-                resolve(results[0].total);
+                if (err) return reject(err);
+                resolve(results?.[0]?.total ?? 0);
             });
         }),
         new Promise((resolve, reject) => {
             db.query(queries.activeTeamMembers, [req.user.id], (err, results) => {
-                if (err) reject(err);
-                resolve(results[0].total);
+                if (err) return reject(err);
+                resolve(results?.[0]?.total ?? 0);
             });
         }),
         new Promise((resolve, reject) => {
             db.query(queries.totalCampaigns, [req.user.id, req.user.id], (err, results) => {
-                if (err) reject(err);
-                resolve(results[0].total);
+                if (err) return reject(err);
+                resolve(results?.[0]?.total ?? 0);
             });
         }),
         new Promise((resolve, reject) => {
             db.query(queries.activeCampaigns, [req.user.id, req.user.id], (err, results) => {
-                if (err) reject(err);
-                resolve(results[0].total);
+                if (err) return reject(err);
+                resolve(results?.[0]?.total ?? 0);
             });
         })
     ])
@@ -398,21 +417,22 @@ router.get('/team-performance', authenticateToken, checkManagerAccess, async (re
                 u.name,
                 COUNT(DISTINCT l.id) as total_leads_handled,
                 (
-                    SELECT COUNT(DISTINCT c.id) 
-                    FROM campaigns c
-                    WHERE c.manager_id = u.manager_id
+                    SELECT COUNT(DISTINCT cu.campaign_id)
+                    FROM campaign_users cu
+                    WHERE cu.user_id = u.id
                 ) as total_campaigns_handled,
                 COUNT(CASE WHEN l.status = 'Converted' THEN 1 END) as conversions,
                 ROUND((COUNT(CASE WHEN l.status = 'Converted' THEN 1 END) * 100.0 / NULLIF(COUNT(DISTINCT l.id), 0)), 2) as conversion_rate,
                 (
-                    SELECT COUNT(DISTINCT c.id) 
-                    FROM campaigns c
-                    WHERE c.manager_id = u.manager_id AND c.status = 'active'
+                    SELECT COUNT(DISTINCT c.id)
+                    FROM campaign_users cu
+                    INNER JOIN campaigns c ON c.id = cu.campaign_id
+                    WHERE cu.user_id = u.id AND LOWER(c.status) = 'active'
                 ) as active_campaigns
             FROM users u
             LEFT JOIN leads l ON l.assigned_to = u.id
             WHERE u.manager_id = ? AND u.role IN ('caller', 'field_employee')
-            GROUP BY u.id, u.name
+            GROUP BY u.id, u.name, u.manager_id
             ORDER BY total_leads_handled DESC`;
 
         const results = await new Promise((resolve, reject) => {
@@ -445,7 +465,12 @@ router.get('/team-performance', authenticateToken, checkManagerAccess, async (re
 });
 
 // Get users assigned to a manager
-router.get('/:id/users', authenticateToken, checkManagerAccess, managerController.getUsersByManagerId);
+router.get('/:id/users', authenticateToken, checkManagerAccess, (req, res, next) => {
+    if (req.user.role === 'manager' && Number(req.params.id) !== Number(req.user.id)) {
+        return res.status(403).json({ success: false, message: 'You can only view your own team members' });
+    }
+    next();
+}, managerController.getUsersByManagerId);
 
 // Get manager's team members
 router.get('/:managerId/team', authenticateToken, checkManagerAccess, async (req, res) => {
@@ -493,6 +518,12 @@ router.get('/:managerId/team', authenticateToken, checkManagerAccess, async (req
 router.get('/:managerId/team-members', authenticateToken, checkManagerAccess, async (req, res) => {
     try {
         const parsedManagerId = parseInt(req.params.managerId);
+        if (!Number.isInteger(parsedManagerId) || parsedManagerId <= 0) {
+            return res.status(400).json({ success: false, message: 'Invalid manager ID' });
+        }
+        if (req.user.role === 'manager' && parsedManagerId !== Number(req.user.id)) {
+            return res.status(403).json({ success: false, message: 'You can only view your own team members' });
+        }
         
         const query = `
             SELECT 

@@ -1,4 +1,4 @@
-// const jwt = require("jsonwebtoken");
+// const { generateToken } = require("./jwt");
 
 // // Helper function to generate JWT token
 // const generateToken = (id, role) => {
@@ -12,7 +12,7 @@
 // module.exports = { generateToken };
 // utils/helpers.js
 const bcrypt = require("bcrypt");
-const jwt = require("jsonwebtoken");
+const { generateToken } = require("./jwt");
 const db = require("../config/db");
 
 // Hash password
@@ -27,13 +27,11 @@ const comparePasswords = async (plainPassword, hashedPassword) => {
 };
 
 // Generate JWT
-const generateToken = (userId, role) => {
-    return jwt.sign({ id: userId, role }, process.env.JWT_SECRET, { expiresIn: "24h" });
-};
+
 
 // Find user by email
 const findUserByEmail = (email, callback) => {
-    db.query("SELECT * FROM Users WHERE email = ?", [email], (err, results) => {
+    db.query("SELECT * FROM users WHERE email = ?", [email], (err, results) => {
         if (err) return callback(err, null);
         if (results.length === 0) return callback(null, null);
         callback(null, results[0]);
