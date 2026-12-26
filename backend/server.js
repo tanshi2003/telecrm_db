@@ -19,7 +19,6 @@ const searchRoutes = require("./routes/searchRoutes");
 const authRoutes = require('./routes/authRoutes');
 const managerRoutes = require('./routes/managerRoutes');
 const callRoutes = require('./routes/callRoutes');
-const settingsRoutes = require('./routes/settings');
 const activityRoutes = require('./routes/activityRoutes');
 
 // Load environment variables
@@ -31,6 +30,7 @@ const server = http.createServer(app);
 
 // Initialize Socket.IO
 const io = initializeSocket(server);
+app.set('io', io);
 
 // Configure logging
 app.use(morgan('dev')); // HTTP request logger
@@ -73,7 +73,6 @@ app.use("/api/search", searchRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/managers', managerRoutes);
 app.use('/api/calls', callRoutes);
-app.use('/api/settings', settingsRoutes);
 
 // Backward-compatible root aliases for older frontend pages that omit /api.
 app.use('/monthly_caller_stats', monthlyCallerStatsRoutes);
@@ -100,7 +99,6 @@ const schemaBootstrap = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
     `CREATE TABLE IF NOT EXISTS calls (
         id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        exotel_call_sid VARCHAR(255) DEFAULT NULL,
         caller_id INT NOT NULL,
         lead_id INT NOT NULL,
         start_time DATETIME NOT NULL,
@@ -132,14 +130,6 @@ const schemaBootstrap = [
         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         INDEX idx_activity_logs_user_id (user_id),
         INDEX idx_activity_logs_created_at (created_at)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
-    `CREATE TABLE IF NOT EXISTS exotel_config (
-        id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        sid VARCHAR(255) NOT NULL,
-        token VARCHAR(255) NOT NULL,
-        phone_number VARCHAR(20) NOT NULL,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
     `CREATE TABLE IF NOT EXISTS users (
         id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -221,7 +211,7 @@ const schemaBootstrap = [
 // A partly imported database can have tables whose id does not number itself, so every insert fails.
 // This restores the numbering. It never deletes or changes existing rows.
 const repairIds = async () => {
-    const tables = ['activity_logs', 'admins', 'calls', 'call_logs', 'campaigns', 'campaign_users', 'exotel_config', 'leads', 'users'];
+    const tables = ['activity_logs', 'admins', 'calls', 'call_logs', 'campaigns', 'campaign_users', 'leads', 'users'];
     for (const table of tables) {
         try {
             const [[column]] = await db.promise().query(`SHOW COLUMNS FROM \`${table}\` LIKE 'id'`);

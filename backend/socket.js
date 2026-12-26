@@ -70,6 +70,11 @@ function initializeSocket(server) {
     // Store socket mapping
     userSockets.set(socket.user.id, socket.id);
     
+    // The TeleCRM phone app joins its own room, so a click on the PC can open its dialer.
+    if (socket.handshake.auth.device === 'phone') {
+      socket.join(`phone:${socket.user.role}:${socket.user.id}`);
+    }
+
     // Join user's room
     socket.join(socket.user.id);
     console.log('User joined room:', socket.user.id);
@@ -228,7 +233,7 @@ function initializeSocket(server) {
       });
       
       // Clean up socket mapping
-      userSockets.delete(socket.user.id);
+      if (userSockets.get(socket.user.id) === socket.id) userSockets.delete(socket.user.id);
       
       // Clean up any active calls
       for (const [callId, call] of activeCalls.entries()) {
@@ -242,4 +247,4 @@ function initializeSocket(server) {
   return io;
 }
 
-module.exports = initializeSocket; 
+module.exports = initializeSocket; 

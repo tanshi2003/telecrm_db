@@ -5,8 +5,6 @@ const db = require('../config/db');
 const { authenticateToken } = require("../middleware/auth");
 const checkRole = require('../middleware/checkRole');
 const jwt = require('jsonwebtoken');
-const axios = require('axios');
-const ExotelConfig = require('../models/ExotelConfig');
 const Activity = require('../models/Activity');
 
 // Protected routes - require authentication
@@ -103,6 +101,26 @@ router.get('/stats/:timeRange/:userId', checkRole(['admin', 'manager', 'caller',
             message: 'Failed to fetch call statistics',
             error: error.message
         });
+    }
+});
+
+// Opens the dialer in the TeleCRM app on the signed-in user's own phone.
+router.post('/dial', async (req, res) => {
+    const { number } = req.body;
+    if (typeof number !== 'string' || !/^\+?\d{3,15}$/.test(number)) {
+        return res.status(400).json({ success: false, message: 'Enter a valid phone number' });
+    }
+    try {
+        const room = `phone:${req.user.role}:${req.user.id}`;
+        const io = req.app.get('io');
+        const phones = await io.in(room).fetchSockets();
+        // One phone only, so two phones never call the same lead together.
+        const phone = phones[phones.length - 1];
+        if (phone) phone.emit('dial', { number });
+        res.json({ success: true, sent: Boolean(phone) });
+    } catch (error) {
+        console.error('Error sending number to phone:', error);
+        res.status(500).json({ success: false, message: 'Could not reach your phone' });
     }
 });
 

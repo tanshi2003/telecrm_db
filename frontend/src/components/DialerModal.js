@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { FaCopy, FaPhone, FaTimes } from 'react-icons/fa';
 import { QRCodeSVG } from 'qrcode.react';
-import { canDial, openPhoneDialer, recordCall, recordResult, toDialNumber } from '../utils/callUtils';
+import { canDial, dialOnPhone, openPhoneDialer, recordCall, recordResult, toDialNumber } from '../utils/callUtils';
 
 const results = [
   { label: 'Interested', status: 'completed', disposition: 'interested' },
@@ -18,6 +18,7 @@ const DialerModal = ({ leads = [], initialLead = null, onClose }) => {
   const [calling, setCalling] = useState(false);
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
+  const [phoneState, setPhoneState] = useState('');
   const savedCall = useRef(null);
   const onPhone = canDial();
   const dial = toDialNumber(number);
@@ -26,6 +27,12 @@ const DialerModal = ({ leads = [], initialLead = null, onClose }) => {
   const term = search.trim().toLowerCase();
   const matches = leads.filter((item) => item.phone_no && (!term
     || item.name?.toLowerCase().includes(term) || String(item.phone_no).includes(term)));
+
+  const sendToPhone = async () => {
+    setPhoneState('sending');
+    try { setPhoneState((await dialOnPhone(dial)) ? 'sent' : 'none'); }
+    catch { setPhoneState('none'); }
+  };
 
   const startCall = () => {
     setMessage('');
@@ -37,7 +44,7 @@ const DialerModal = ({ leads = [], initialLead = null, onClose }) => {
         savedCall.current.catch(() => {});
       }
       openPhoneDialer(dial);
-    }
+    } else sendToPhone();
   };
 
   const saveResult = async (result) => {
@@ -100,12 +107,22 @@ const DialerModal = ({ leads = [], initialLead = null, onClose }) => {
               </button>
             ) : (
               <div className="mb-3 text-center">
-                <p className="mb-3 text-sm text-gray-600">Scan with your phone's camera to call {dial}</p>
+                {phoneState === 'sending' && <p className="py-6 text-sm text-gray-600" role="status">Sending to your phone…</p>}
+                {phoneState === 'sent' && (
+                  <div className="p-4 text-green-800 rounded bg-green-50" role="status">
+                    <p className="font-semibold">Check your phone</p>
+                    <p className="mt-1 text-sm">{dial} is ready in the dialer. Press call there.</p>
+                    <button type="button" onClick={sendToPhone} className="mt-3 text-sm font-medium underline">Send again</button>
+                  </div>
+                )}
+                {phoneState === 'none' && (<>
+                <p className="mb-3 text-sm text-gray-600">Open the TeleCRM app on your phone and <button type="button" onClick={sendToPhone} className="font-medium text-blue-700 underline">try again</button>, or scan this with your phone's camera to call {dial}</p>
                 <QRCodeSVG value={`tel:${dial}`} size={168} marginSize={2} className="mx-auto" title={`Call ${dial}`} />
                 <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-3 whitespace-nowrap text-sm font-medium text-blue-700">
                   <button type="button" onClick={copy} className="flex items-center gap-1"><FaCopy /> Copy number</button>
                   <a href={`tel:${dial}`}>Use an app on this PC</a>
                 </div>
+                </>)}
               </div>
             )}
 

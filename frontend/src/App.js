@@ -3,6 +3,7 @@ import { AuthContext } from "./context/AuthContext";
 import { HashRouter as Router, Routes, Route, useLocation, useNavigate, Navigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Navbar from "./components/Navbar";
+import PhoneLink from "./components/PhoneLink";
 import Sidebar from "./components/Sidebar";
 import LandingPage from "./pages/LandingPage";
 import Contact from "./pages/Contact";
@@ -95,6 +96,7 @@ const AppContent = () => {
   return (
     <div className="telecrm-shell flex min-h-screen">
       <Navbar />
+      {isLoggedIn && <PhoneLink />}
       {/* Sidebar is rendered once at the shell level for authenticated workspace routes */}
       {showSidebar && <Sidebar user={user} />}
       <div className={showSidebar ? "telecrm-content flex-grow" : "telecrm-content public-content w-full"}>

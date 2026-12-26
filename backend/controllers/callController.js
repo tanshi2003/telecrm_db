@@ -35,53 +35,6 @@ const CallController = {
         }
     },
 
-    // Connect a call using Exotel API
-    connectCall: async (req, res) => {
-        try {
-            const { callId, to, from } = req.body;
-            
-            // Exotel API configuration
-            const SID = process.env.EXOTEL_SID;
-            const TOKEN = process.env.EXOTEL_TOKEN;
-            const auth = Buffer.from(`${SID}:${TOKEN}`).toString('base64');
-
-            // Make API call to Exotel
-            const response = await axios.post(
-                `https://api.exotel.com/v1/Accounts/${SID}/Calls/connect`,
-                {
-                    From: from,
-                    To: to,
-                    CallerId: process.env.EXOTEL_CALLER_ID,
-                    Record: "true"
-                },
-                {
-                    headers: {
-                        'Authorization': `Basic ${auth}`,
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    }
-                }
-            );
-
-            // Update call record with Exotel SID
-            await db.promise().query(
-                `UPDATE calls SET exotel_call_sid = ?, status = 'in-progress' WHERE id = ?`,
-                [response.data.Call.Sid, callId]
-            );
-
-            res.json({
-                success: true,
-                data: {
-                    callId,
-                    exotelCallSid: response.data.Call.Sid,
-                    status: 'connected'
-                }
-            });
-        } catch (error) {
-            console.error('Error connecting call:', error);
-            res.status(500).json({ success: false, message: error.message });
-        }
-    },
-
     // Handle call answer
     answerCall: async (req, res) => {
         try {
@@ -716,4 +669,4 @@ const CallController = {
     },
 };
 
-module.exports = CallController;
+module.exports = CallController;

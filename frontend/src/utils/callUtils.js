@@ -29,3 +29,9 @@ export const recordCall = async (number, leadId) => {
 };
 
 export const recordResult = (callId, { status, disposition }) => api.put(`/calls/${callId}/status`, { status, disposition });
+
+// Asks the TeleCRM app on the user's phone to open its dialer. Returns false when the app is not open.
+export const dialOnPhone = async (number) => {
+  const { data } = await api.post('/calls/dial', { number });
+  return data.sent;
+};
