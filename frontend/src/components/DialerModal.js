@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { FaCopy, FaPhone, FaTimes } from 'react-icons/fa';
 import { QRCodeSVG } from 'qrcode.react';
-import { canDial, dialOnPhone, openPhoneDialer, recordCall, recordResult, toDialNumber } from '../utils/callUtils';
+import { canDial, dialOnPhone, isApp, openPhoneDialer, recordCall, recordResult, toDialNumber } from '../utils/callUtils';
 
 const results = [
   { label: 'Interested', status: 'completed', disposition: 'interested' },
@@ -20,7 +20,9 @@ const DialerModal = ({ leads = [], initialLead = null, onClose }) => {
   const [saving, setSaving] = useState(false);
   const [phoneState, setPhoneState] = useState('');
   const savedCall = useRef(null);
-  const onPhone = canDial();
+  // A PC browser in phone preview mode looks like a phone, so the user can switch to their real phone.
+  const [useOtherPhone, setUseOtherPhone] = useState(false);
+  const onPhone = canDial() && !useOtherPhone;
   const dial = toDialNumber(number);
 
   const typeNumber = (value) => { setNumber(value.replace(/[^\d+*#]/g, '')); setLead(null); };
@@ -101,11 +103,16 @@ const DialerModal = ({ leads = [], initialLead = null, onClose }) => {
           </>
         ) : (
           <>
-            {onPhone ? (
+            {onPhone ? (<>
               <button type="button" onClick={() => openPhoneDialer(dial)} className="w-full p-3 mb-3 font-semibold text-green-700 bg-green-50 rounded">
                 Call {dial} again
               </button>
-            ) : (
+              {!isApp() && (
+                <button type="button" onClick={() => { setUseOtherPhone(true); sendToPhone(); }} className="w-full mb-3 text-sm font-medium text-blue-700 underline">
+                  Dialer did not open? Send to my phone
+                </button>
+              )}
+              </>) : (
               <div className="mb-3 text-center">
                 {phoneState === 'sending' && <p className="py-6 text-sm text-gray-600" role="status">Sending to your phone…</p>}
                 {phoneState === 'sent' && (
