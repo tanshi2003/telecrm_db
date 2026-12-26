@@ -2,7 +2,8 @@ import React, { useEffect, useState, useCallback, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaUser, FaBullhorn, FaChartLine, FaPencilAlt, FaPhone } from "react-icons/fa";
 import io from 'socket.io-client';
-import DialerModal from "../components/DialerModal";  
+import DialerModal from "../components/DialerModal";
+import { getCallSummary } from "../utils/callUtils";  
 // import axios from 'axios';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../context/AuthContext';
@@ -175,7 +176,8 @@ const CallerDashboard = () => {
              setPerformanceData(prev => ({
                  ...prev,
                  totalLeads: leadsData.data?.length || 0,
-                 convertedLeads: leadsData.data?.filter(l => l.status === "Converted").length || 0
+                 convertedLeads: leadsData.data?.filter(l => l.status === "Converted").length || 0,
+                 pendingFollowups: leadsData.data?.filter(l => l.status === "Follow-Up Scheduled").length || 0
              }));
          }
  
@@ -190,6 +192,19 @@ const CallerDashboard = () => {
      }
    }, [user]); // Add user as dependency
  // Add user as dependency
+
+  const refreshCallSummary = useCallback(async () => {
+    try {
+      const summary = await getCallSummary();
+      setPerformanceData(prev => ({ ...prev, ...summary }));
+    } catch (err) {
+      console.error("Error loading call totals:", err);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (user) refreshCallSummary();
+  }, [user, refreshCallSummary]);
 
   // Fix second useEffect dependencies
   useEffect(() => {
@@ -351,7 +366,7 @@ const CallerDashboard = () => {
                   <p>Loading leads...</p>
                 </div>
               ) : (
-                <div className="overflow-x-auto">                  <table className="min-w-full divide-y divide-gray-200">                    <thead className="bg-gray-50">
+                <div className="overflow-x-auto">                  <table className="stack-table min-w-full divide-y divide-gray-200">                    <thead className="bg-gray-50">
                       <tr>
                         <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
                         <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
@@ -366,13 +381,13 @@ const CallerDashboard = () => {
                     <tbody className="bg-white divide-y divide-gray-200">
                       {campaignLeads.map(lead => (
                         <tr key={lead.id} className="hover:bg-gray-50">
-                          <td className="px-6 py-4 whitespace-nowrap">
+                          <td data-label="Name" className="px-6 py-4 whitespace-nowrap">
                             <div className="font-medium text-gray-900">{lead.name}</div>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-gray-500">
+                          <td data-label="Phone" className="px-6 py-4 whitespace-nowrap text-gray-500">
                             {lead.phone_no}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
+                          <td data-label="Status" className="px-6 py-4 whitespace-nowrap">
                             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                               lead.status === 'Contacted' ? 'bg-green-100 text-green-800' :
                               lead.status === 'New' ? 'bg-blue-100 text-blue-800' :
@@ -383,10 +398,10 @@ const CallerDashboard = () => {
                               {lead.status}
                             </span>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          <td data-label="Last Updated" className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                             {new Date(lead.updated_at).toLocaleDateString()}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
+                          <td data-label="Assigned To" className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center">
                               <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">
                                 <FaUser className="text-blue-600 text-xs" />
@@ -400,7 +415,7 @@ const CallerDashboard = () => {
                                 </p>                              </div>
                             </div>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
+                          <td data-label="Manager" className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center">
                               <div className="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center">
                                 <FaUser className="text-green-600 text-xs" />
@@ -412,10 +427,10 @@ const CallerDashboard = () => {
                               </div>
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">
+                          <td data-label="Notes" className="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">
                             {lead.notes || 'No notes'}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-center">
+                          <td data-label="Call Count" className="px-6 py-4 whitespace-nowrap text-center">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
                               {lead.call_count || 0} calls
                             </span>
@@ -580,7 +595,7 @@ const CallerDashboard = () => {
             {leads.length > 0 ? (
               <>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full bg-white">
+                  <table className="stack-table min-w-full bg-white">
                     <thead className="bg-gray-50">
                       <tr>
                         <th className="py-3 px-4 text-left text-sm font-semibold text-gray-600">Name</th>
@@ -592,13 +607,13 @@ const CallerDashboard = () => {
                     <tbody className="divide-y divide-gray-200">
                       {leads.slice(0, displayCount).map(lead => (
                         <tr key={lead.id} className="hover:bg-gray-50">
-                          <td className="py-3 px-4">
+                          <td data-label="Name" className="py-3 px-4">
                             <div className="flex items-center">
                               <FaUser className="mr-2 text-gray-400" />
                               <span className="font-medium text-gray-700">{lead.name}</span>
                             </div>
                           </td>
-                          <td className="py-3 px-4">
+                          <td data-label="Status" className="py-3 px-4">
                             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
                               ${lead.status === "New" ? "bg-blue-100 text-blue-800" :
                               lead.status === "Contacted" ? "bg-yellow-100 text-yellow-800" :
@@ -610,10 +625,10 @@ const CallerDashboard = () => {
                               {lead.status}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-sm text-gray-500">
+                          <td data-label="Notes" className="py-3 px-4 text-sm text-gray-500">
                             {lead.notes || "No notes"}
                           </td>
-                          <td className="py-3 px-4 whitespace-nowrap">
+                          <td data-label="Actions" className="py-3 px-4 whitespace-nowrap">
                             {lead.phone_no && (
                               <button
                                 type="button"
@@ -761,7 +776,7 @@ const CallerDashboard = () => {
             }}
           />
         )}
-        {showDialer && <DialerModal key={callLead?.id || 'new'} leads={leads} initialLead={callLead} onClose={() => setShowDialer(false)} />}
+        {showDialer && <DialerModal key={callLead?.id || 'new'} leads={leads} initialLead={callLead} onClose={() => { setShowDialer(false); refreshCallSummary(); }} />}
       </div>
     </div>
   );

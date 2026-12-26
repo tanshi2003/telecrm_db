@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const CampaignManagement = () => {
-  const [setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [error] = useState(null);
   const [campaigns, setCampaigns] = useState([]);
     const [selectedCampaign, setSelectedCampaign] = useState(null);
@@ -36,8 +36,9 @@ const CampaignManagement = () => {
     }
 
     setUser(storedUser);
-    // fetchCampaigns();
-    // fetchEmployees();
+    fetchCampaigns();
+    fetchEmployees();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate]);
 
   useEffect(() => {
@@ -65,7 +66,9 @@ const CampaignManagement = () => {
         const campaignsData = response.data.data.map(campaign => ({
           ...campaign,
           total_leads: campaign.lead_count || 0,
-          assigned_users: campaign.assigned_users || []
+          conversion_rate: campaign.conversion_rate || 0,
+          assigned_users: campaign.assigned_users || [],
+          manager_name: campaign.manager_name || (campaign.manager_id === user.id ? user.name : 'Not assigned')
         }));
         setCampaigns(campaignsData);
         setAllCampaigns(campaignsData);
@@ -477,7 +480,7 @@ const CampaignManagement = () => {
                           
                           const totalDuration = endDate - startDate;
                           const elapsedDuration = currentDate - startDate;
-                          let progressPercentage = Math.floor((elapsedDuration / totalDuration) * 100);
+                          let progressPercentage = campaign.end_date ? Math.floor((elapsedDuration / totalDuration) * 100) : 0;
                           
                           // Ensure progress is between 0 and 100
                           progressPercentage = Math.max(0, Math.min(100, progressPercentage));
@@ -548,7 +551,7 @@ const CampaignManagement = () => {
 
                               <div className="flex justify-between text-xs text-gray-500 mt-1">
                                 <span>{startDate.toLocaleDateString()}</span>
-                                <span>{endDate.toLocaleDateString()}</span>
+                                <span>{campaign.end_date ? endDate.toLocaleDateString() : "No end date"}</span>
                               </div>
                             </>
                           );
@@ -570,7 +573,7 @@ const CampaignManagement = () => {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex gap-2 mt-auto pt-2 border-t">
+                  <div className="flex flex-wrap gap-2 mt-auto pt-2 border-t">
                     <button
                       onClick={() => setSelectedCampaign(campaign.id)}
                       className="flex-1 px-3 py-1.5 bg-blue-400 text-white text-sm rounded hover:bg-blue-500 transition-colors flex items-center justify-center gap-1"
@@ -755,7 +758,7 @@ const CampaignManagement = () => {
                       <div>
                         <p className="font-medium">Duration</p>
                         <p className="text-sm text-gray-600">
-                          {new Date(viewCampaign.start_date).toLocaleDateString()} - {new Date(viewCampaign.end_date).toLocaleDateString()}
+                          {new Date(viewCampaign.start_date).toLocaleDateString()} - {viewCampaign.end_date ? new Date(viewCampaign.end_date).toLocaleDateString() : "No end date"}
                         </p>
                       </div>
                     </div>

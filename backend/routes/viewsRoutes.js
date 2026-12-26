@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
+const { authenticateToken } = require('../middleware/auth');
 
 // GET /api/Views
-router.get('/', (req, res) => {
+router.get('/', authenticateToken, (req, res) => {
     db.query('SELECT * FROM monthly_caller_stats', (err, results) => {
         if (err) return res.status(500).json({ success: false, message: 'Database error' });
         res.json({ success: true, data: results });
@@ -11,7 +12,7 @@ router.get('/', (req, res) => {
 });
 
 // GET /api/Views/callers
-router.get('/callers', (req, res) => {
+router.get('/callers', authenticateToken, (req, res) => {
     db.query('SELECT DISTINCT caller_id, caller_name FROM monthly_caller_stats', (err, results) => {
         if (err) return res.status(500).json({ success: false, message: 'Database error' });
         res.json({ success: true, data: results });
@@ -19,7 +20,7 @@ router.get('/callers', (req, res) => {
 });
 
 // GET /api/monthly_caller_stats/:caller_id
-router.get('/monthly_caller_stats/:caller_id', (req, res) => {
+router.get('/monthly_caller_stats/:caller_id', authenticateToken, (req, res) => {
     const caller_id = req.params.caller_id;
     db.query(
         'SELECT * FROM monthly_caller_stats WHERE caller_id = ?',
@@ -35,4 +36,4 @@ router.get('/monthly_caller_stats/:caller_id', (req, res) => {
     );
 });
 
-module.exports = router;
+module.exports = router;

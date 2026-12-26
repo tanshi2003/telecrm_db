@@ -6,9 +6,37 @@ const { authenticateToken } = require("../middleware/auth");
 const checkRole = require('../middleware/checkRole');
 const jwt = require('jsonwebtoken');
 const Activity = require('../models/Activity');
+const { getRange } = require('../utils/periods');
 
 // Protected routes - require authentication
 router.use(authenticateToken);
+
+// Totals for the signed-in user's own dashboard. Admin ids are separate from user ids, so admins are left out.
+router.get('/my-summary', checkRole(['manager', 'caller', 'field_employee']), async (req, res) => {
+    const { start, end } = getRange('day');
+    try {
+        const [rows] = await db.promise().query(
+            `SELECT
+                COUNT(*) AS total_calls,
+                COUNT(DISTINCT CASE
+                    WHEN status = 'completed' AND UNIX_TIMESTAMP(created_at) >= ? AND UNIX_TIMESTAMP(created_at) < ?
+                    THEN lead_id END) AS contacted_today
+             FROM calls
+             WHERE caller_id = ?`,
+            [start, end, req.user.id]
+        );
+        res.json({
+            success: true,
+            data: {
+                total_calls: Number(rows[0].total_calls),
+                contacted_today: Number(rows[0].contacted_today)
+            }
+        });
+    } catch (error) {
+        console.error('Error fetching call summary:', error);
+        res.status(500).json({ success: false, message: 'Failed to fetch call summary' });
+    }
+});
 
 // Get call statistics
 router.get('/stats/:timeRange', checkRole(['admin', 'manager']), async (req, res) => {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { useNavigate } from "react-router-dom";
+import useIsPhone from "../utils/useIsPhone";
 import BackButton from "../components/BackButton";
 import Select from 'react-select';
 
@@ -14,6 +15,7 @@ const timeRangeOptions = [
 ];
 
 export default function CallReport() {
+  const isPhone = useIsPhone();
   const [user, setUser] = useState(null);
   const [barData, setBarData] = useState([]);
   const [pieData, setPieData] = useState([]);
@@ -182,13 +184,13 @@ export default function CallReport() {
 
   return (
     <div className="flex min-h-screen overflow-hidden bg-gradient-to-br from-blue-900 to-blue-300">
-      <div className="flex-grow ml-64 mt-16 p-2 bg-gray-100">
-        <div className="flex justify-between items-center px-8 py-4">
+      <div className="flex-grow ml-64 mt-16 p-4 md:p-2 bg-gray-100">
+        <div className="report-header md:px-8 md:py-4 mb-4 md:mb-0">
           <h1 className="text-2xl font-bold text-gray-800">Calls Report</h1>
-          <div className="flex items-center gap-4">
+          <div className="report-filters">
             {/* User Filter Dropdown */}
             {(user?.role !== 'caller' && user?.role !== 'field_employee') && (
-              <div className="w-64">
+              <div className="w-full md:w-64">
                 <Select
                   value={selectedUser}
                   onChange={value => setSelectedUser(value)}
@@ -200,7 +202,7 @@ export default function CallReport() {
               </div>
             )}
             {/* Time Range Dropdown */}
-            <div className="w-48">
+            <div className="w-full md:w-48">
               <Select
                 options={timeRangeOptions}
                 value={timeRange}
@@ -217,8 +219,8 @@ export default function CallReport() {
                 })}
               />
             </div>
-            <BackButton />
           </div>
+          <BackButton />
         </div>
 
         {isLoading ? (
@@ -237,26 +239,35 @@ export default function CallReport() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 px-8 mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:px-8 mb-6">
               {/* Bar Chart Card */}
               <div className="bg-white rounded-xl shadow-md p-4">
                 <h2 className="text-lg font-semibold text-gray-700 mb-4">Call Status & Disposition Distribution</h2>
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height={isPhone ? Math.max(180, barData.length * 44 + 40) : 300}>
                   <BarChart
                     data={barData}
-                    margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
-                    barSize={30}
+                    layout={isPhone ? "vertical" : "horizontal"}
+                    margin={isPhone ? { top: 0, right: 16, left: 0, bottom: 0 } : { top: 20, right: 30, left: 20, bottom: 60 }}
+                    barSize={isPhone ? 20 : 30}
                   >
-                    <XAxis
-                      dataKey="label"
-                      angle={-45}
-                      textAnchor="end"
-                      height={80}
-                      stroke="#4B5563"
-                      fontSize={11}
-                      interval={0}
-                    />
-                    <YAxis stroke="#4B5563" />
+                    {isPhone ? (
+                      <XAxis type="number" allowDecimals={false} stroke="#4B5563" fontSize={11} />
+                    ) : (
+                      <XAxis
+                        dataKey="label"
+                        angle={-45}
+                        textAnchor="end"
+                        height={80}
+                        stroke="#4B5563"
+                        fontSize={11}
+                        interval={0}
+                      />
+                    )}
+                    {isPhone ? (
+                      <YAxis type="category" dataKey="label" width={104} stroke="#4B5563" fontSize={11} interval={0} tickFormatter={(label) => label.replace("/", " / ")} />
+                    ) : (
+                      <YAxis allowDecimals={false} stroke="#4B5563" />
+                    )}
                     <Tooltip content={<CustomTooltip />} />
                     <Bar dataKey="count">
                       {barData.map((entry, index) => (
@@ -270,7 +281,7 @@ export default function CallReport() {
               {/* Pie Chart Card */}
               <div className="bg-white rounded-xl shadow-md p-4">
                 <h2 className="text-lg font-semibold text-gray-700 mb-4">Combined Status Report</h2>
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height={isPhone ? 230 : 300}>
                   <PieChart>
                     <Pie
                       data={pieData}
@@ -310,21 +321,21 @@ export default function CallReport() {
             </div>
 
             {/* Stats Legend */}
-            <div className="px-8">
+            <div className="md:px-8">
               <div className="bg-white rounded-xl shadow-md p-4">
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {pieData.map((entry, index) => (
                     <div
                       key={`${entry.status}-${entry.disposition}`}
-                      className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50"
+                      className="flex items-start gap-2 md:items-center md:gap-3 p-1 md:p-3 rounded-lg hover:bg-gray-50"
                     >
                       <div
-                        className="w-3 h-3 rounded-full"
+                        className="w-3 h-3 mt-1 md:mt-0 shrink-0 rounded-full"
                         style={{ backgroundColor: COLORS[index % COLORS.length] }}
                       />
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-sm font-medium text-gray-600">
-                          {entry.status}/{entry.disposition}
+                          {entry.status}/<wbr />{entry.disposition}
                         </p>
                         <p className="text-lg font-semibold text-gray-900">{entry.count}</p>
                       </div>

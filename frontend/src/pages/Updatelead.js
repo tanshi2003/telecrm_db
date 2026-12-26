@@ -164,9 +164,9 @@ const Updatelead = () => {
   return (
     <div className="flex min-h-screen bg-white font-sans text-gray-800">
       <div className="flex-grow">
-        <div className="flex h-[calc(100vh-4rem)]">
+        <div className="split-view flex h-[calc(100vh-4rem)]">
           {/* Lead List */}
-          <div className="w-1/3 bg-gray-50 p-4 overflow-y-auto border-r">
+          <div className="split-list w-1/3 bg-gray-50 p-4 overflow-y-auto border-r">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold">Leads</h2>
             </div>
@@ -202,7 +202,7 @@ const Updatelead = () => {
           </div>
 
           {/* Lead Detail Panel */}
-          <div className="w-2/3 p-6 bg-white overflow-y-auto relative">
+          <div className="split-detail w-2/3 p-6 bg-white overflow-y-auto relative">
             {/* Move BackButton inside the detail panel, above the form/details */}
             {selectedLead && (
               <div className="mb-4 flex justify-end">

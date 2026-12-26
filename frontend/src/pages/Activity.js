@@ -244,31 +244,33 @@ const Activities = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
             <div>
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
                     {/* Header Section */}
-                    <div className="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-100">
-                        <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+                    <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 mb-4 md:mb-8 border border-gray-100">
+                        <div className="relative flex flex-col md:flex-row md:items-center md:justify-between">
                             <div className="flex-1">
                                 <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Activities</h1>
-                                <div className="mt-3 flex items-center">
+                                <div className="mt-4 md:mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                                     <div className="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 border border-blue-100">
                                         <FaUser className="mr-2" />
                                         {user?.name || localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user"))?.name : "User"} • {(localStorage.getItem("role") || "user").replace("_", " ").replace(/^./, (c) => c.toUpperCase())} View
                                     </div>
-                                    <span className="ml-4 text-gray-500">
+                                    <span className="text-sm md:text-base text-gray-500 whitespace-nowrap">
                                         {filteredActivities.length} Activities
                                     </span>
                                 </div>
                             </div>
-                            <div className="mt-6 md:mt-0 flex flex-col items-end gap-4">
-                                <BackButton />
-                                <div className="inline-flex shadow-sm rounded-lg">
+                            <div className="mt-4 md:mt-0 flex flex-col md:items-end gap-4">
+                                <div className="absolute top-0 right-0 md:static">
+                                    <BackButton />
+                                </div>
+                                <div className="flex md:inline-flex shadow-sm rounded-lg">
                                     {['today', 'week', 'month'].map((period, i) => (
                                         <button
                                             key={period}
                                             onClick={() => setFilters({...filters, date: period})}
                                             className={[
-                                                "px-4 py-2 text-sm font-medium",
+                                                "flex-1 md:flex-none px-4 py-2 text-sm font-medium",
                                                 filters.date === period ? "bg-blue-600 text-white" : "bg-white text-gray-700 hover:bg-gray-50",
                                                 i === 0 ? "rounded-l-lg" : "",
                                                 i === 2 ? "rounded-r-lg" : "",
@@ -282,7 +284,7 @@ const Activities = () => {
                             </div>
                         </div>
                     </div>                    {/* Filters Section */}
-                    <div className="bg-white rounded-xl shadow-lg p-6 mb-8 border border-gray-100">
+                    <div className="bg-white rounded-xl shadow-lg p-6 mb-4 md:mb-8 border border-gray-100">
                         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <div className="relative">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -335,24 +337,24 @@ const Activities = () => {
                                             index === 0 ? "border-t-4 border-t-blue-500" : ""
                                         ].join(" ")}
                                     >
-                                        <div className="flex space-x-6">
+                                        <div className="flex space-x-3 md:space-x-6">
                                             <div className={[
-                                                "flex-shrink-0 w-14 h-14 rounded-xl flex items-center justify-center shadow-md transform transition-transform duration-200 hover:scale-110",
+                                                "flex-shrink-0 w-10 h-10 md:w-14 md:h-14 rounded-xl flex items-center justify-center shadow-md transform transition-transform duration-200 hover:scale-110",
                                                 statusColor.split(" ")[0]
                                             ].join(" ")}>
                                                 <IconComponent className={[
-                                                    "w-7 h-7",
+                                                    "w-5 h-5 md:w-7 md:h-7",
                                                     statusColor.split(" ")[1]
                                                 ].join(" ")} />
                                             </div>
                                             <div className="flex-grow min-w-0">
                                                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                                                    <div className="flex items-center space-x-3">
+                                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                                         <p className="text-base font-semibold text-gray-900">
                                                             {activity.user_name || 'System'}
                                                         </p>
                                                         <span className={[
-                                                            "px-3 py-1.5 rounded-lg text-xs font-medium border shadow-sm",
+                                                            "px-2 py-1 md:px-3 md:py-1.5 rounded-lg text-xs font-medium border shadow-sm",
                                                             roleColor
                                                         ].join(" ")}>
                                                             {activity.user_role || 'System'}
@@ -363,7 +365,7 @@ const Activities = () => {
                                                         {activity.created_at ? format(parseISO(activity.created_at), "d MMM yyyy 'at' h:mm a") : 'No date'}
                                                     </div>
                                                 </div>
-                                                <p className="mt-3 text-base text-gray-600 leading-relaxed">
+                                                <p className="mt-2 md:mt-3 text-sm md:text-base text-gray-600 leading-relaxed break-words">
                                                     {activity.activity_description}
                                                 </p>
                                                 {activity.reference_type && (

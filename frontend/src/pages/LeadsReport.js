@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Cell, ResponsiveContainer, Legend } from "recharts";
 import { useNavigate } from "react-router-dom";
+import useIsPhone from "../utils/useIsPhone";
 import BackButton from "../components/BackButton";
 
 const COLORS = ["#FF4C4C", "#FFC107", "#00C49F", "#8884d8", "#FF8042", "#82ca9d"];
 
 export default function LeadsChartReport() {
+  const isPhone = useIsPhone();
   const [user, setUser] = useState(null);
   const [barData, setBarData] = useState([]);
   const [users, setUsers] = useState([]);
@@ -150,11 +152,9 @@ export default function LeadsChartReport() {
     <div className="flex min-h-screen bg-gray-50">
       <div className="flex-grow ml-64 mt-16 p-4 bg-gray-100">
         {/* Header Section */}
-        <div className="flex justify-between items-center mb-6">
-          <div className="flex items-center gap-6">
-            <h1 className="text-2xl font-semibold text-gray-800">Lead Status Report</h1>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
+        <div className="report-header mb-6">
+          <h1 className="text-2xl font-semibold text-gray-800">Lead Status Report</h1>
+          <div className="report-filters">
                 {user?.role?.toLowerCase() === "field_employee" ? (
                   <div className="px-4 py-2 text-gray-700">
                     My Leads Status
@@ -163,7 +163,7 @@ export default function LeadsChartReport() {
                   <select
                     value={selectedUser}
                     onChange={(e) => setSelectedUser(e.target.value)}
-                    className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="all">All Users</option>
                     {users.map((u) => (
@@ -173,12 +173,8 @@ export default function LeadsChartReport() {
                     ))}
                   </select>
                 )}
-              </div>
-            </div>
           </div>
-          <div className="flex items-center gap-4">
-            <BackButton />
-          </div>
+          <BackButton />
         </div>
 
         {/* Charts Section */}
@@ -194,24 +190,33 @@ export default function LeadsChartReport() {
                     <div className="text-gray-600">Loading...</div>
                   </div>
                 ) : barData.length > 0 ? (
-                  <div className="mt-8 p-4">                    <ResponsiveContainer width="100%" height={500}>                      <BarChart
+                  <div className="md:mt-8 md:p-4">                    <ResponsiveContainer width="100%" height={isPhone ? Math.max(200, barData.length * 38 + 40) : 500}>                      <BarChart
                         data={barData}
-                        margin={{ top: 20, right: 50, left: 30, bottom: 120 }}
-                        barSize={35}
+                        layout={isPhone ? "vertical" : "horizontal"}
+                        margin={isPhone ? { top: 0, right: 16, left: 0, bottom: 0 } : { top: 20, right: 50, left: 30, bottom: 120 }}
+                        barSize={isPhone ? 18 : 35}
                       >
-                        <XAxis
-                          dataKey="status"
-                          angle={-45}
-                          textAnchor="end"
-                          height={120}
-                          interval={0}
-                          tick={{ fill: '#4B5563', fontSize: 13 }}
-                          dy={20}
-                        />
-                        <YAxis />
+                        {isPhone ? (
+                          <XAxis type="number" allowDecimals={false} tick={{ fill: '#4B5563', fontSize: 11 }} />
+                        ) : (
+                          <XAxis
+                            dataKey="status"
+                            angle={-45}
+                            textAnchor="end"
+                            height={120}
+                            interval={0}
+                            tick={{ fill: '#4B5563', fontSize: 13 }}
+                            dy={20}
+                          />
+                        )}
+                        {isPhone ? (
+                          <YAxis type="category" dataKey="status" width={112} interval={0} tick={{ fill: '#4B5563', fontSize: 11 }} />
+                        ) : (
+                          <YAxis allowDecimals={false} />
+                        )}
                         <Tooltip />
-                        <Legend />
-                        <Bar dataKey="count" name="Number of Leads" radius={[4, 4, 0, 0]}>
+                        {!isPhone && <Legend />}
+                        <Bar dataKey="count" name="Number of Leads" radius={isPhone ? [0, 4, 4, 0] : [4, 4, 0, 0]}>
                           {barData.map((entry, index) => (
                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                           ))}

@@ -44,7 +44,7 @@ const AdminFiltersPage = () => {
     if (type === "leads") {
       return (
         <div className="overflow-x-auto mt-8">
-          <table className="min-w-full bg-white border rounded">
+          <table className="stack-table min-w-full bg-white border rounded">
             <thead>
               <tr>
                 <th className="px-4 py-2 border">Name</th>
@@ -57,11 +57,11 @@ const AdminFiltersPage = () => {
             <tbody>
               {results.map((lead) => (
                 <tr key={lead.id}>
-                  <td className="px-4 py-2 border">{lead.name}</td>
-                  <td className="px-4 py-2 border">{lead.phone}</td>
-                  <td className="px-4 py-2 border">{lead.status}</td>
-                  <td className="px-4 py-2 border">{lead.category}</td>
-                  <td className="px-4 py-2 border">{lead.assignedToName || lead.assignedTo}</td>
+                  <td data-label="Name" className="px-4 py-2 border">{lead.name}</td>
+                  <td data-label="Phone" className="px-4 py-2 border">{lead.phone}</td>
+                  <td data-label="Status" className="px-4 py-2 border">{lead.status}</td>
+                  <td data-label="Category" className="px-4 py-2 border">{lead.category}</td>
+                  <td data-label="Assigned To" className="px-4 py-2 border">{lead.assignedToName || lead.assignedTo}</td>
                 </tr>
               ))}
             </tbody>
@@ -72,7 +72,7 @@ const AdminFiltersPage = () => {
     if (type === "users") {
       return (
         <div className="overflow-x-auto mt-8">
-          <table className="min-w-full bg-white border rounded">
+          <table className="stack-table min-w-full bg-white border rounded">
             <thead>
               <tr>
                 <th className="px-4 py-2 border">Name</th>
@@ -84,10 +84,10 @@ const AdminFiltersPage = () => {
             <tbody>
               {results.map((user) => (
                 <tr key={user.id}>
-                  <td className="px-4 py-2 border">{user.name}</td>
-                  <td className="px-4 py-2 border">{user.email}</td>
-                  <td className="px-4 py-2 border">{user.role}</td>
-                  <td className="px-4 py-2 border">{user.status}</td>
+                  <td data-label="Name" className="px-4 py-2 border">{user.name}</td>
+                  <td data-label="Email" className="px-4 py-2 border">{user.email}</td>
+                  <td data-label="Role" className="px-4 py-2 border">{user.role}</td>
+                  <td data-label="Status" className="px-4 py-2 border">{user.status}</td>
                 </tr>
               ))}
             </tbody>
@@ -98,7 +98,7 @@ const AdminFiltersPage = () => {
     if (type === "campaigns") {
       return (
         <div className="overflow-x-auto mt-8">
-          <table className="min-w-full bg-white border rounded">
+          <table className="stack-table min-w-full bg-white border rounded">
             <thead>
               <tr>
                 <th className="px-4 py-2 border">Name</th>
@@ -110,10 +110,10 @@ const AdminFiltersPage = () => {
             <tbody>
               {results.map((camp) => (
                 <tr key={camp.id}>
-                  <td className="px-4 py-2 border">{camp.name}</td>
-                  <td className="px-4 py-2 border">{camp.status}</td>
-                  <td className="px-4 py-2 border">{camp.priority}</td>
-                  <td className="px-4 py-2 border">{camp.createdByName || camp.createdBy}</td>
+                  <td data-label="Name" className="px-4 py-2 border">{camp.name}</td>
+                  <td data-label="Status" className="px-4 py-2 border">{camp.status}</td>
+                  <td data-label="Priority" className="px-4 py-2 border">{camp.priority}</td>
+                  <td data-label="Created By" className="px-4 py-2 border">{camp.createdByName || camp.createdBy}</td>
                 </tr>
               ))}
             </tbody>
@@ -132,7 +132,7 @@ const AdminFiltersPage = () => {
           <BackButton />
         </div>
         <div className="max-w-4xl mx-auto">
-          <div className="flex gap-4 mb-4 justify-center">
+          <div className="flex flex-wrap gap-2 md:gap-4 mb-4 md:justify-center">
             <button
               className={`px-4 py-2 rounded font-semibold ${type === "users" ? "bg-blue-600 text-white" : "bg-white border"}`}
               onClick={() => setType("users")}

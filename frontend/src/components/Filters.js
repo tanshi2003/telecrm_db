@@ -136,8 +136,8 @@ const Filters = ({ type = "users", onApply, onReset, removeWorkingHours }) => {
             </div>
             <div>
               <label className="block text-sm font-semibold mb-1">Date Range</label>
-              <div className="flex gap-2">
-                <input className="w-full border rounded p-2" type="date" value={dateRange.start} onChange={e => setDateRange({ ...dateRange, start: e.target.value })} />
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input className="w-full min-w-0 border rounded p-2" type="date" value={dateRange.start} onChange={e => setDateRange({ ...dateRange, start: e.target.value })} />
                 <input className="w-full border rounded p-2" type="date" value={dateRange.end} onChange={e => setDateRange({ ...dateRange, end: e.target.value })} />
               </div>
             </div>
@@ -194,8 +194,8 @@ const Filters = ({ type = "users", onApply, onReset, removeWorkingHours }) => {
             </div>
             <div>
               <label className="block text-sm font-semibold mb-1">Date Range</label>
-              <div className="flex gap-2">
-                <input className="w-full border rounded p-2" type="date" value={dateRange.start} onChange={e => setDateRange({ ...dateRange, start: e.target.value })} />
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input className="w-full min-w-0 border rounded p-2" type="date" value={dateRange.start} onChange={e => setDateRange({ ...dateRange, start: e.target.value })} />
                 <input className="w-full border rounded p-2" type="date" value={dateRange.end} onChange={e => setDateRange({ ...dateRange, end: e.target.value })} />
               </div>
             </div>

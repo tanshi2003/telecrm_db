@@ -110,9 +110,9 @@ const SearchPage = () => {
   return (
     <div className="flex">
       {/* Main Content */}
-      <div className="flex-1 ml-64 mt-16 p-6 bg-gray-50 min-h-screen flex gap-6">
+      <div className="flex-1 ml-64 mt-16 p-6 bg-gray-50 min-h-screen flex flex-col md:flex-row gap-6">
         {/* Left Section: Search and Results */}
-        <div className="w-1/3 bg-white p-6 rounded-lg shadow-lg">
+        <div className="w-full md:w-1/3 bg-white p-6 rounded-lg shadow-lg">
           <h1 className="text-3xl font-bold text-blue-600 mb-6 flex items-center gap-2">
             <FaUser className="text-blue-500" /> Search
           </h1>
@@ -190,7 +190,7 @@ const SearchPage = () => {
         </div>
 
         {/* Right Section: Details of Selected Result */}
-        <div className="w-2/3 bg-white p-6 rounded-lg shadow-lg">
+        <div className="w-full md:w-2/3 bg-white p-6 rounded-lg shadow-lg">
           <h2 className="text-3xl font-bold text-blue-600 mb-6">Details</h2>
           {selectedResult ? (
             <div className="space-y-4">
@@ -291,7 +291,7 @@ const SearchPage = () => {
       {/* Leads Modal */}
       {showLeadsModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-1/2 max-h-[80vh] overflow-y-auto relative">
+          <div className="bg-white p-6 rounded-lg shadow-lg w-11/12 md:w-1/2 max-h-[80vh] overflow-y-auto relative">
             <h3 className="text-xl font-bold mb-4">Leads Assigned</h3>
             {/* Cross (close) icon */}
             <button
@@ -332,7 +332,7 @@ const SearchPage = () => {
       {/* Campaigns Modal */}
       {showCampaignsModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-1/2 max-h-[80vh] overflow-y-auto relative">
+          <div className="bg-white p-6 rounded-lg shadow-lg w-11/12 md:w-1/2 max-h-[80vh] overflow-y-auto relative">
             <h3 className="text-xl font-bold mb-4">Campaigns Handled</h3>
             {/* Cross (close) icon */}
             <button

@@ -110,7 +110,7 @@ const LeadAssignment = () => {
         )}
 
         {/* Filters and Search */}
-        <div className="mb-6 flex gap-4">
+        <div className="mb-6 flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
@@ -123,7 +123,7 @@ const LeadAssignment = () => {
               />
             </div>
           </div>
-          <div className="w-48">
+          <div className="w-full sm:w-48">
             <select
               className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={filterStatus}
@@ -139,7 +139,7 @@ const LeadAssignment = () => {
 
         {/* Assignment Controls */}
         <div className="mb-6 p-4 bg-white rounded-lg shadow">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-4">
             <div className="flex-1">
               <label className="block text-sm font-medium text-gray-700 mb-1">Select Team Member</label>
               <select
@@ -155,7 +155,7 @@ const LeadAssignment = () => {
                 ))}
               </select>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 flex items-center"
                 onClick={handleAssignLeads}
@@ -179,8 +179,8 @@ const LeadAssignment = () => {
         </div>
 
         {/* Leads Table */}
-        <div className="bg-white rounded-lg shadow overflow-hidden">
-          <table className="min-w-full divide-y divide-gray-200">
+        <div className="bg-white rounded-lg shadow overflow-x-auto">
+          <table className="stack-table stack-select min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -206,7 +206,7 @@ const LeadAssignment = () => {
             <tbody className="bg-white divide-y divide-gray-200">
               {filteredLeads.map(lead => (
                 <tr key={lead.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td data-label="" className="px-6 py-4 whitespace-nowrap">
                     <input
                       type="checkbox"
                       className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
@@ -214,14 +214,14 @@ const LeadAssignment = () => {
                       onChange={() => handleLeadSelect(lead.id)}
                     />
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td data-label="Name" className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-medium text-gray-900">{lead.name}</div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td data-label="Contact" className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900">{lead.phone}</div>
                     <div className="text-sm text-gray-500">{lead.email}</div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td data-label="Status" className="px-6 py-4 whitespace-nowrap">
                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
                       ${lead.status === 'new' ? 'bg-green-100 text-green-800' : 
                         lead.status === 'contacted' ? 'bg-yellow-100 text-yellow-800' : 
@@ -229,7 +229,7 @@ const LeadAssignment = () => {
                       {lead.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td data-label="Created" className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {new Date(lead.created_at).toLocaleDateString()}
                   </td>
                 </tr>
@@ -247,4 +247,4 @@ const LeadAssignment = () => {
   );
 };
 
-export default LeadAssignment; 
+export default LeadAssignment; 

@@ -13,6 +13,33 @@ import { IoCallOutline } from "react-icons/io5";
 import BackButton from "../components/BackButton";
 import Select from 'react-select';
 
+const PERIODS = [
+  { value: "day", tab: "DAY", current: "Today", previous: "Yesterday" },
+  { value: "week", tab: "WEEK", current: "This Week", previous: "Last Week" },
+  { value: "month", tab: "MONTH", current: "This Month", previous: "Last Month" },
+  { value: "year", tab: "YEAR", current: "This Year", previous: "Last Year" },
+];
+
+const formatDuration = (seconds) => {
+  const minutes = Math.round(seconds / 60);
+  return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+};
+
+const METRICS = {
+  calls: { label: "Calls", format: (value) => value },
+  sales: { label: "Sales", format: (value) => value },
+  seconds: { label: "Duration", format: formatDuration },
+};
+
+const getReport = async (path) => {
+  const response = await fetch(`${process.env.REACT_APP_API_BASE_URL}/monthly_caller_stats/${path}`, {
+    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.message || "Could not load the report");
+  return data.data;
+};
+
 export default function CallerReport() {
   const { caller_id } = useParams();
   const [user, setUser] = useState(null);
@@ -21,6 +48,11 @@ export default function CallerReport() {
   const [leads, setLeads] = useState([]);
   const [users, setUsers] = useState([]);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [period, setPeriod] = useState("week");
+  const [offset, setOffset] = useState(0);
+  const [metric, setMetric] = useState("calls");
+  const [ranking, setRanking] = useState([]);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -87,13 +119,15 @@ export default function CallerReport() {
   }, [users, caller_id]);
 
   useEffect(() => {
-    if (!caller_id) return;
+    if (!caller_id) return undefined;
+    // Ignore a slow answer if the person or period has changed since.
+    let active = true;
+    setError("");
 
     // Fetch caller stats
-      fetch(`${process.env.REACT_APP_API_BASE_URL}/monthly_caller_stats/${caller_id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        const c = data.data || data || {};
+      getReport(`${caller_id}?period=${period}&offset=${offset}`)
+      .then((c) => {
+        if (!active) return;
 
         // Find the matching user from users array to get correct email
         const selectedUserData = users.find(u => u.value.toString() === caller_id.toString());
@@ -148,15 +182,39 @@ export default function CallerReport() {
             bgColor: "bg-yellow-50"
           },
         ]);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setCallStats([]);
+        setError(err.message);
       });
 
-    // Fetch and group lead stages (optional; update endpoint as needed)
-      fetch(`${process.env.REACT_APP_API_BASE_URL}/monthly_caller_stats/${caller_id}/leads`)
-      .then((res) => res.json())
-      .then((data) => {
-        setLeads(data.data || []);
-      });
-  }, [caller_id, navigate, users]);
+    return () => { active = false; };
+  }, [caller_id, users, period, offset]);
+
+  useEffect(() => {
+    if (!caller_id) return undefined;
+    let active = true;
+    getReport(`${caller_id}/leads`)
+      .then((data) => { if (active) setLeads(data || []); })
+      .catch(() => { if (active) setLeads([]); });
+    return () => { active = false; };
+  }, [caller_id]);
+
+  useEffect(() => {
+    let active = true;
+    getReport(`ranking?period=${period}&offset=${offset}`)
+      .then((data) => { if (active) setRanking(data || []); })
+      .catch(() => { if (active) setRanking([]); });
+    return () => { active = false; };
+  }, [period, offset]);
+
+  const selectedPeriod = PERIODS.find((item) => item.value === period);
+  // Equal numbers share a place, and nobody gets a place for zero.
+  const ranked = [...ranking].sort((a, b) => b[metric] - a[metric]);
+  const placeOf = (person) => (person[metric] > 0
+    ? ranked.findIndex((item) => item[metric] === person[metric]) + 1
+    : null);
 
   // Calculate lead stage counts based on current leads state
   const leadStageCounts = {
@@ -173,11 +231,11 @@ export default function CallerReport() {
 
   return (
     <div className="flex min-h-screen overflow-hidden bg-gradient-to-br from-blue-900 to-blue-300">
-      <div className="flex-grow ml-64 mt-16 p-2 bg-gray-100">
-        <div className="flex justify-between items-center px-4 py-2 mt-4">
+      <div className="flex-grow ml-64 mt-16 p-4 md:p-2 bg-gray-100">
+        <div className="report-header mb-4 md:mb-0 md:px-4 md:py-2 md:mt-4">
           <h1 className="text-xl font-bold text-gray-800">Leaderboard</h1>
-          <div className="flex items-center gap-2">
-            <div className="w-48">
+          <div className="report-filters">
+            <div className="w-full md:w-48">
               <Select
                 options={users}
                 value={selectedUser}
@@ -198,14 +256,14 @@ export default function CallerReport() {
                 })}
               />
             </div>
-            <BackButton />
           </div>
+          <BackButton />
         </div>
 
-        <div className="flex flex-col md:flex-row gap-4 px-4 py-2">
+        <div className="flex flex-col md:flex-row gap-4 md:px-4 md:py-2">
           {/* Left: Leaderboard Card */}
           <div className="flex-1 max-w-2xl">
-            <div className="bg-white rounded-xl shadow border border-gray-200 p-6 mb-4">
+            <div className="bg-white rounded-xl shadow border border-gray-200 p-6 md:mb-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="font-semibold text-lg text-gray-700">
                   Leaderboard
@@ -214,11 +272,14 @@ export default function CallerReport() {
               </div>
               {/* Tabs */}
               <div className="flex gap-2 mb-4">
-                {["DAY", "WEEK", "MONTH", "YEAR"].map((tab) => (
+                {PERIODS.map(({ value, tab }) => (
                   <button
-                    key={tab}
+                    key={value}
+                    type="button"
+                    onClick={() => setPeriod(value)}
+                    aria-pressed={period === value}
                     className={`px-3 py-1 rounded font-medium text-xs ${
-                      tab === "WEEK"
+                      period === value
                         ? "bg-blue-100 text-blue-800"
                         : "text-gray-600 hover:bg-gray-100"
                     }`}
@@ -230,16 +291,26 @@ export default function CallerReport() {
               {/* Filters */}
               <div className="flex gap-4 mb-4">
                 <div className="relative">
-                  <select className="border rounded px-2 py-1 text-sm focus:outline-none">
-                    <option>This Week</option>
-                    <option>Last Week</option>
+                  <select
+                    className="border rounded px-2 py-1 text-sm"
+                    aria-label="Time period"
+                    value={offset}
+                    onChange={(e) => setOffset(Number(e.target.value))}
+                  >
+                    <option value={0}>{selectedPeriod.current}</option>
+                    <option value={1}>{selectedPeriod.previous}</option>
                   </select>
                 </div>
                 <div className="relative">
-                  <select className="border rounded px-2 py-1 text-sm focus:outline-none">
-                    <option>Calls</option>
-                    <option>Sales</option>
-                    <option>Duration</option>
+                  <select
+                    className="border rounded px-2 py-1 text-sm"
+                    aria-label="Rank by"
+                    value={metric}
+                    onChange={(e) => setMetric(e.target.value)}
+                  >
+                    {Object.entries(METRICS).map(([value, { label }]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -258,6 +329,26 @@ export default function CallerReport() {
                   </div>
                 </div>
               </div>
+              {error && <p className="mt-4 text-sm text-red-600" role="alert">{error}</p>}
+
+              {/* Ranking */}
+              <ol className="mt-6 mb-0 p-0 list-none border-t border-gray-200 max-h-96 overflow-y-auto">
+                {ranked.map((person) => (
+                  <li key={person.id} className="border-b border-gray-100">
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/report-leaderboard/${person.id}`)}
+                      className={`w-full flex items-center gap-3 px-2 py-2.5 text-left text-sm rounded hover:bg-gray-50 ${
+                        String(person.id) === String(caller_id) ? "font-semibold text-blue-800" : "text-gray-700"
+                      }`}
+                    >
+                      <span className="w-6 text-gray-500">{placeOf(person) ?? "–"}</span>
+                      <span className="flex-1 truncate">{person.name}</span>
+                      <span>{METRICS[metric].format(person[metric])}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
 

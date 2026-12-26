@@ -337,8 +337,8 @@ const Lead1 = () => {
           <div>
             <label className="block font-semibold">Phone</label>
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-2 px-3 py-2 border rounded shadow bg-white">
-                <FaPhone />
+              <div className="flex shrink-0 items-center gap-2 px-3 py-2 border rounded shadow bg-white whitespace-nowrap">
+                <FaPhone className="shrink-0" />
                 +91
               </div>
               <input

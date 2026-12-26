@@ -133,9 +133,9 @@ const EditCampaign = () => {
           <h1 className="text-2xl font-bold text-gray-800">Edit Campaign</h1>
           <BackButton />
         </div>
-        <div className="flex h-[calc(100vh-8rem)]">
+        <div className="split-view flex h-[calc(100vh-8rem)]">
           {/* Campaign List */}
-          <div className="w-1/3 bg-gray-50 p-4 overflow-y-auto border-r">
+          <div className="split-list w-1/3 bg-gray-50 p-4 overflow-y-auto border-r">
             <h2 className="text-xl font-bold mb-4">Campaigns</h2>
             {loading ? (
               <p>Loading...</p>
@@ -165,7 +165,7 @@ const EditCampaign = () => {
           </div>
 
           {/* Campaign Detail Panel */}
-          <div className="w-2/3 p-6 bg-white overflow-y-auto relative">
+          <div className="split-detail w-2/3 p-6 bg-white overflow-y-auto relative">
             {selectedCampaign ? (
               isEditing ? (
                 <form onSubmit={handleEditFormSubmit} className="border p-6 rounded shadow mb-4 space-y-4">

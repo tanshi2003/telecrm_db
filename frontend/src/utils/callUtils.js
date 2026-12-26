@@ -33,3 +33,9 @@ export const dialOnPhone = async (number) => {
   const { data } = await api.post('/calls/dial', { number });
   return data.sent;
 };
+
+// All calls saved by the signed-in user, and how many leads they spoke to today.
+export const getCallSummary = async () => {
+  const { data } = await api.get('/calls/my-summary');
+  return { totalCalls: data.data.total_calls, contactedToday: data.data.contacted_today };
+};

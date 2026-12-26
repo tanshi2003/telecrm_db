@@ -961,3 +961,241 @@ video {
 .login-accounts p{margin:0 0 10px;color:#526782;font-size:13px;font-weight:600}
 .login-accounts .account-choice,.login-accounts .account-choice:hover{width:auto;margin:0;padding:9px 12px !important;border-radius:10px !important;background:none !important;color:#172b4d !important;box-shadow:none !important;transform:none !important;font-weight:400}
 .login-accounts .account-remove,.login-accounts .account-remove:hover{width:40px;margin:0;padding:0 !important;border-radius:8px !important;background:none !important;color:#64748b !important;box-shadow:none !important;transform:none !important}
+
+
+/* Responsive pages */
+.telecrm-content .flex-grow,
+.telecrm-content .flex-1 {
+  min-width: 0;
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.report-header h1 {
+  flex: 1;
+  margin: 0;
+}
+
+.report-filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Report chart cards must be able to shrink with the screen */
+.telecrm-content .grid > * {
+  min-width: 0;
+}
+
+.telecrm-content .fixed.inset-0 > div {
+  max-width: min(100%, calc(100vw - 24px));
+}
+
+@media (max-width: 900px) {
+  /* Popups open above the top and bottom bars */
+  .telecrm-content .fixed.inset-0 {
+    z-index: 120;
+  }
+}
+
+@media (max-width: 700px) {
+  .telecrm-content > .min-h-screen,
+  .telecrm-content > div > .min-h-screen,
+  .telecrm-content .min-h-screen {
+    min-height: calc(100vh - 136px) !important;
+  }
+
+  .telecrm-content.public-content .min-h-screen {
+    min-height: calc(100vh - 60px) !important;
+  }
+
+  .telecrm-content:not(.public-content) h1 {
+    font-size: 24px !important;
+    line-height: 1.25;
+  }
+
+  /* Title rows: buttons move to a new line instead of leaving the screen */
+  .telecrm-content .justify-between.items-center:has(> h1),
+  .telecrm-content .justify-between.items-center:has(> h2),
+  .telecrm-content .justify-between.items-center:has(> div > h1) {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+
+  .telecrm-content .justify-between.items-center:has(> h2) > h2:first-child,
+  .telecrm-content .justify-between.items-center:has(> h1) > h1:first-child,
+  .telecrm-content .justify-between.items-center:has(> div > h1) > div:first-child {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  .telecrm-content .justify-between.items-center > h2 {
+    font-size: 20px;
+  }
+
+  .telecrm-content .p-8 {
+    padding: 16px;
+  }
+
+  .telecrm-content button {
+    white-space: nowrap;
+  }
+
+  .report-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .report-filters {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 10px;
+  }
+
+  .report-filters > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Small print that was too small to read on a phone */
+  .telecrm-content .user-email,
+  .telecrm-content .users-section-note,
+  .telecrm-content .users-page-header p,
+  .telecrm-content .user-details-list,
+  .telecrm-content .user-details-list *,
+  .telecrm-content .user-metrics span {
+    font-size: 13px;
+  }
+
+  .telecrm-content .user-card button {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .telecrm-content .stack-table td .mr-3 {
+    margin-right: 0;
+  }
+
+  /* List and detail pages stack, with the list on top */
+  .telecrm-content .split-view {
+    height: auto;
+    margin-top: 0;
+    flex-direction: column;
+  }
+
+  .telecrm-content .split-list {
+    width: 100%;
+    max-height: 36vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--crm-border);
+  }
+
+  .telecrm-content .split-detail {
+    width: 100%;
+    overflow: visible;
+  }
+
+  /* Tables become one card per row */
+  .telecrm-content .stack-table {
+    display: block;
+    min-width: 0;
+    border: 0;
+  }
+
+  .telecrm-content .stack-table thead {
+    display: none;
+  }
+
+  .telecrm-content .stack-table tbody,
+  .telecrm-content .stack-table tr {
+    display: block;
+  }
+
+  .telecrm-content .stack-table tr {
+    padding: 12px 4px;
+  }
+
+  .telecrm-content .stack-table td {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: none;
+    min-width: 0;
+    padding: 6px 0 !important;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .telecrm-content .stack-table td::before {
+    content: attr(data-label);
+    flex: none;
+    margin-right: auto;
+    padding-right: 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .telecrm-content .stack-table td[data-label=""]::before {
+    content: "Select";
+  }
+
+  .telecrm-content .stack-table td[colspan] {
+    display: block;
+    text-align: center;
+  }
+
+  .telecrm-content .stack-table td[colspan]::before {
+    content: none;
+  }
+
+  .telecrm-content .stack-table td > div:not(.items-center) {
+    min-width: 0;
+  }
+
+  .telecrm-content .stack-table td input[type="checkbox"],
+  .telecrm-content .stack-table td input[type="radio"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Easier to tap: Call, Update, Assign */
+  .telecrm-content .stack-table td button {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  /* Keeps the "select all" box on Lead Assignment */
+  .telecrm-content .stack-select thead,
+  .telecrm-content .stack-select thead tr {
+    display: block;
+  }
+
+  .telecrm-content .stack-select thead th {
+    display: none;
+  }
+
+  .telecrm-content .stack-select thead th:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .telecrm-content .stack-select thead th:first-child::before {
+    content: "Select all";
+  }
+
+  .telecrm-content .stack-select tr {
+    padding: 12px 16px;
+  }
+}

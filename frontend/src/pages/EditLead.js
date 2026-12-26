@@ -85,10 +85,10 @@ const EditLead = () => {
             },
           });
 
-          if (response.data) {
-            setLead(response.data);
+          if (response.data?.data) {
+            setLead(response.data.data);
             // Check if lead belongs to manager's team
-            setIsTeamLead(checkIfTeamLead(response.data, user));
+            setIsTeamLead(checkIfTeamLead(response.data.data, user));
           } else {
             console.error("Unexpected API response format:", response.data);
           }

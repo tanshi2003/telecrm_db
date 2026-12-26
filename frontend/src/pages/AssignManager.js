@@ -340,7 +340,7 @@ const AssignManager = () => {
               <div className="bg-white p-6 rounded-lg shadow-md">
                 <h2 className="text-xl font-semibold mb-4 text-red-600">Unassigned Users</h2>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200">
+                  <table className="stack-table min-w-full divide-y divide-gray-200">
                     <thead className="bg-gray-50">
                       <tr>
                         <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
@@ -353,10 +353,10 @@ const AssignManager = () => {
                     <tbody className="bg-white divide-y divide-gray-200">
                       {unassignedUsers.map((user) => (
                         <tr key={user.id} className="hover:bg-gray-50">
-                          <td className="px-6 py-4 whitespace-nowrap">{user.name}</td>
-                          <td className="px-6 py-4 whitespace-nowrap">{user.email}</td>
-                          <td className="px-6 py-4 whitespace-nowrap capitalize">{user.role}</td>
-                          <td className="px-6 py-4 whitespace-nowrap">
+                          <td data-label="Name" className="px-6 py-4 whitespace-nowrap">{user.name}</td>
+                          <td data-label="Email" className="px-6 py-4 whitespace-nowrap">{user.email}</td>
+                          <td data-label="Role" className="px-6 py-4 whitespace-nowrap capitalize">{user.role}</td>
+                          <td data-label="Assign To" className="px-6 py-4 whitespace-nowrap">
                             <select
                               className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                               value={selectedManager[user.id] || ""}
@@ -373,7 +373,7 @@ const AssignManager = () => {
                               ))}
                             </select>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
+                          <td data-label="Action" className="px-6 py-4 whitespace-nowrap">
                             <button
                               className="h-6 px-2 inline-flex items-center justify-center
                                         text-[11px] font-medium text-white 

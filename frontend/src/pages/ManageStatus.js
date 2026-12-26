@@ -130,7 +130,7 @@ const ManageStatus = () => {
           </div>
 
           <div className="overflow-x-auto border rounded-md">
-            <table className="min-w-full divide-y divide-gray-200">
+            <table className="stack-table min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
                   <th className="px-4 py-2 text-left text-sm font-medium text-gray-700">
@@ -158,7 +158,7 @@ const ManageStatus = () => {
                 ) : (
                   users.map((user) => (
                     <tr key={user.id} className="hover:bg-gray-50 transition">
-                      <td className="px-4 py-2">
+                      <td data-label="" className="px-4 py-2">
                         <input
                           type="radio"
                           name="userSelect"
@@ -166,10 +166,10 @@ const ManageStatus = () => {
                           onChange={() => handleUserSelect(user.id)}
                         />
                       </td>
-                      <td className="px-4 py-2 text-sm">{user.name}</td>
-                      <td className="px-4 py-2 text-sm">{user.email}</td>
-                      <td className="px-4 py-2 text-sm capitalize">{user.role}</td>
-                      <td className="px-4 py-2">
+                      <td data-label="User" className="px-4 py-2 text-sm">{user.name}</td>
+                      <td data-label="Email" className="px-4 py-2 text-sm">{user.email}</td>
+                      <td data-label="Role" className="px-4 py-2 text-sm capitalize">{user.role}</td>
+                      <td data-label="Status" className="px-4 py-2">
                         <span
                           className={`inline-block px-2 py-1 text-xs font-medium rounded-full ${
                             user.status === "active"
