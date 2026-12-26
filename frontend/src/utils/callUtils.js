@@ -1,62 +1,31 @@
 import api from '../config/api';
-import axios from 'axios';
 
-export const initiateCall = async (phoneNumber, userId, leadId) => {
-  try {
-    const token = localStorage.getItem('token');
-    if (!token) {
-      throw new Error('No authentication token found');
-    }
-
-    // Format phone number
-    let cleanNumber = phoneNumber.replace(/[^0-9]/g, '');
-    if (!cleanNumber.startsWith('91')) {
-      cleanNumber = '91' + cleanNumber;
-    }
-      const response = await api.post('/calls/initiate',
-      {
-        to: cleanNumber,
-        from: userId,
-        leadId: leadId
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
-      }
-    );
-
-    return response.data;
-  } catch (error) {
-    console.error('Error initiating call:', error);
-    throw error;
-  }
+// Turns a stored number into one a phone can dial. Ten-digit numbers are Indian numbers.
+export const toDialNumber = (raw = '') => {
+  const text = String(raw || '').trim();
+  const digits = text.replace(/\D/g, '');
+  if (!digits) return '';
+  if (text.startsWith('+')) return `+${digits}`;
+  if (digits.length === 10) return `+91${digits}`;
+  if (digits.length === 11 && digits.startsWith('0')) return `+91${digits.slice(1)}`;
+  if (digits.length === 12 && digits.startsWith('91')) return `+${digits}`;
+  return digits;
 };
 
-export const endCall = async (callId, callSid) => {
-  try {
-    const token = localStorage.getItem('token');
-    if (!token) {
-      throw new Error('No authentication token found');
-    }
+export const isApp = () => Boolean(window.ReactNativeWebView);
 
-      const response = await api.post('/calls/end',
-      {
-        callId,
-        callSid
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
-      }
-    );
+// Only phones can place a call themselves; computers show a QR code instead.
+export const canDial = () => isApp() || /android|iphone|ipad|mobile/i.test(navigator.userAgent);
 
-    return response.data;
-  } catch (error) {
-    console.error('Error ending call:', error);
-    throw error;
-  }
+export const openPhoneDialer = (number) => {
+  if (isApp()) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'call', number }));
+  else window.location.href = `tel:${number}`;
 };
+
+// Saves the call and returns its id, so the result can be added after hanging up.
+export const recordCall = async (number, leadId) => {
+  const { data } = await api.post('/calls/initiate', { to: number, leadId });
+  return data.callId;
+};
+
+export const recordResult = (callId, { status, disposition }) => api.put(`/calls/${callId}/status`, { status, disposition });

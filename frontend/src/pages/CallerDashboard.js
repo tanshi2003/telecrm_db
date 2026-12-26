@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useCallback, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaUser, FaBullhorn, FaChartLine, FaPencilAlt, FaPhone } from "react-icons/fa";
-import io from 'socket.io-client';  
+import io from 'socket.io-client';
+import DialerModal from "../components/DialerModal";  
 // import axios from 'axios';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../context/AuthContext';
@@ -26,12 +27,6 @@ const LEAD_STATUSES = [
 ];
 
 const CallerDashboard = () => {
-  // Define missing fetchData function
-  const fetchData = async () => {
-    // TODO: Implement actual data fetching logic or move from previous code
-    // This is a stub to prevent ESLint errors
-  };
-
   // Define missing setCallStatus function
   const [callStatus, setCallStatus] = useState('');
 
@@ -42,7 +37,9 @@ const CallerDashboard = () => {
   const stopTimer = () => {
     // TODO: Implement timer stop logic if needed
   };
-  const [user, setUser] = useState(null);
+  const [user] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("user")); } catch { return null; }
+  });
   const [leads, setLeads] = useState([]);
   const [campaigns, setCampaigns] = useState([]);
   const [selectedLead, setSelectedLead] = useState(null);
@@ -66,22 +63,13 @@ const CallerDashboard = () => {
   const [selectedCampaign, setSelectedCampaign] = useState(null);
   const [isCampaignModalOpen, setIsCampaignModalOpen] = useState(false);
   const [showDialer, setShowDialer] = useState(false);
-  const [dialedNumber, setDialedNumber] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filteredLeads, setFilteredLeads] = useState([]);
-  const [showCallbook, setShowCallbook] = useState(false);
+  const [callLead, setCallLead] = useState(null);
 
   // Add pagination state
   const [displayCount, setDisplayCount] = useState(5);  // Show 5 leads initially
   const [showingAll, setShowingAll] = useState(false);
 
   // // New states for campaign leads
-
-  // Update useEffect to use fetchData
-  useEffect(() => {
-    if (!user) return;
-    fetchData();
-  }, [user, fetchData]); // Added fetchData to dependencies
 
   // Update the formatStatusDisplay function
   const formatStatusDisplay = (status) => {
@@ -139,7 +127,7 @@ const CallerDashboard = () => {
  
          // Wait a moment before refreshing data
          setTimeout(async () => {
-             await fetchData();
+             await refreshLeads();
          }, 500);
  
          setIsModalOpen(false);
@@ -444,146 +432,6 @@ const CallerDashboard = () => {
   );
   };
 
-  // Add the DialerModal component
-  const DialerModal = () => {
-    return (
-      <div className="fixed bottom-4 right-4 z-50">
-        <div className="bg-white rounded-lg p-3 w-64 shadow-lg">
-          <div className="flex justify-between items-center mb-2">
-            <h2 className="text-sm font-medium">Dialer</h2>
-            <button
-              onClick={() => setShowDialer(false)}
-              className="text-gray-500 hover:text-gray-700 text-sm"
-            >
-              ✕
-            </button>
-          </div>
-
-          {/* Number Display */}
-          <div className="mb-2 p-2 bg-gray-50 rounded">
-            <div className="flex justify-between items-center">
-              <input
-                type="text"
-                value={dialedNumber}
-                onChange={(e) => {
-                  let value = e.target.value.replace(/[^0-9]/g, '');
-                  setDialedNumber(value);
-                }}
-                className="w-full bg-transparent text-lg font-mono focus:outline-none"
-                placeholder="Enter number"
-              />
-              <button
-                onClick={() => setDialedNumber('')}
-                className="px-2 py-0.5 text-xs bg-gray-200 rounded hover:bg-gray-300"
-              >
-                Clear
-              </button>
-            </div>
-          </div>
-
-          {/* Callbook Button */}
-          <button
-            onClick={() => setShowCallbook(!showCallbook)}
-            className="w-full mb-2 p-1 text-xs bg-blue-100 text-blue-700 rounded hover:bg-blue-200"
-          >
-            {showCallbook ? `Hide Callbook (${filteredLeads.length})` : 'Show Callbook'}
-          </button>
-
-          {/* Updated Callbook Section */}
-          {showCallbook && (
-            <div className="mb-2 max-h-48 overflow-y-auto">
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search leads by name or phone..."
-                className="w-full p-2 text-xs border rounded mb-2"
-              />
-              <div className="space-y-1">
-                {filteredLeads.length > 0 ? (
-                  filteredLeads.map((lead) => (
-                    <button
-                      key={lead.id}
-                      onClick={() => {
-                        setDialedNumber(lead.phone_no);
-                        setShowCallbook(false);
-                      }}
-                      className="w-full p-2 text-left hover:bg-gray-100 rounded text-xs border-b"
-                    >
-                      <div className="flex justify-between items-center">
-                        <div>
-                          <div className="font-medium text-gray-800">{lead.name}</div>
-                          <div className="text-gray-600">{lead.phone_no}</div>
-                        </div>
-                        <span className={`text-xs px-2 py-1 rounded ${
-                          lead.status === "New" ? "bg-blue-100 text-blue-800" :
-                          lead.status === "Contacted" ? "bg-yellow-100 text-yellow-800" :
-                          lead.status === "Converted" ? "bg-green-100 text-green-800" :
-                          "bg-gray-100 text-gray-800"
-                        }`}>
-                          {lead.status}
-                        </span>
-                      </div>
-                    </button>
-                  ))
-                ) : (
-                  <p className="text-center text-gray-500 py-2">
-                    {searchTerm ? 'No leads found' : 'No leads available'}
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Dial Pad */}
-          <div className="grid grid-cols-3 gap-1">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, '*', 0, '#'].map((num) => (
-              <button
-                key={num}
-                onClick={() => setDialedNumber(prev => prev + num)}
-                className="p-2 text-sm font-medium bg-gray-100 rounded hover:bg-gray-200"
-              >
-                {num}
-              </button>
-            ))}
-          </div>
-
-          {/* Call Button */}
-          <button
-            onClick={() => {
-              if (dialedNumber) {
-                window.location.href = `tel:${dialedNumber}`;
-              }
-            }}
-            className={`w-full mt-2 p-2 text-sm text-white rounded ${
-              dialedNumber 
-                ? 'bg-green-500 hover:bg-green-600' 
-                : 'bg-gray-300 cursor-not-allowed'
-            }`}
-          >
-            Call
-          </button>
-        </div>
-      </div>
-    );
-  };
-
-  // Add this useEffect right after your state declarations
-  useEffect(() => {
-    if (showCallbook) {
-      // Initially set filtered leads to all leads when callbook opens
-      if (searchTerm) {
-        const filtered = leads.filter(lead => 
-          lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          lead.phone_no.includes(searchTerm)
-        );
-        setFilteredLeads(filtered);
-      } else {
-        setFilteredLeads(leads);
-      }
-    }
-  }, [leads, searchTerm, showCallbook]);
-
   // Update socket connection useEffect
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -618,10 +466,10 @@ const CallerDashboard = () => {
     <div className="relative flex min-h-screen">
       
       <div className="flex-grow bg-gray-100 p-6 ml-64 mt-16">
-        <div className="flex justify-between items-center mb-4">
+        <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
           <h1 className="text-3xl font-bold">Caller Dashboard</h1>          <div className="flex gap-4">
             <button 
-              onClick={() => setShowDialer(true)}
+              onClick={() => { setCallLead(null); setShowDialer(true); }}
               className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 flex items-center"
             >
               <FaPhone className="mr-2" />
@@ -765,7 +613,18 @@ const CallerDashboard = () => {
                           <td className="py-3 px-4 text-sm text-gray-500">
                             {lead.notes || "No notes"}
                           </td>
-                          <td className="py-3 px-4">
+                          <td className="py-3 px-4 whitespace-nowrap">
+                            {lead.phone_no && (
+                              <button
+                                type="button"
+                                onClick={() => { setCallLead(lead); setShowDialer(true); }}
+                                aria-label={`Call ${lead.name}`}
+                                className="inline-flex items-center px-2 py-1 mr-2 rounded-md text-sm font-medium text-white bg-green-600 hover:bg-green-700"
+                              >
+                                <FaPhone className="mr-1" />
+                                Call
+                              </button>
+                            )}
                             <button
                               onClick={() => {
                                 setSelectedLead(lead);
@@ -902,10 +761,10 @@ const CallerDashboard = () => {
             }}
           />
         )}
-        {showDialer && <DialerModal />}
+        {showDialer && <DialerModal key={callLead?.id || 'new'} leads={leads} initialLead={callLead} onClose={() => setShowDialer(false)} />}
       </div>
     </div>
   );
 }
 
-export default CallerDashboard;
+export default CallerDashboard;

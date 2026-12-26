@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "TeleCRM",
+    "slug": "telecrm",
+    "scheme": "telecrm",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.tanshi.telecrm" },
+    "android": {
+      "package": "com.tanshi.telecrm",
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": { "foregroundImage": "./assets/icon-foreground.png", "backgroundColor": "#2867D2" }
+    },
+    "plugins": [["expo-splash-screen", { "image": "./assets/icon-foreground.png", "imageWidth": 240, "backgroundColor": "#2867D2" }]]
+  }
+}
