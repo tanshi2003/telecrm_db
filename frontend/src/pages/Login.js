@@ -1,22 +1,30 @@
 // src/pages/auth/Login.js
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { AuthContext } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Footer from "../components/Footer";
+import AccountList from "../components/AccountList";
+import { accountKey, dashboardPath, getAccounts } from "../utils/accounts";
 import "../styles/auth.css";
 import { Eye, EyeOff } from "lucide-react"; // Import eye icons
 
 function Login() {
-  const [email, setEmail] = useState("");
+  const { state: from } = useLocation();
+  const [email, setEmail] = useState(from?.email || "");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("admin"); // Default role
+  const [role, setRole] = useState(from?.role || "admin"); // Default role
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(""); // Error state
   const [showPassword, setShowPassword] = useState(false); // State to toggle password visibility
 
-  const { login } = useContext(AuthContext);
+  const { login, user: currentUser } = useContext(AuthContext);
   const navigate = useNavigate();
+
+  // Choosing a saved account that has expired fills in its details.
+  useEffect(() => {
+    if (from?.email) { setEmail(from.email); setRole(from.role); setPassword(""); }
+  }, [from]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -81,7 +89,14 @@ function Login() {
       {/* Login Form Container */}
       <div className="flex-grow flex items-center justify-center py-12 px-4 w-full">
         <div className="bg-white p-8 sm:p-10 rounded-xl shadow-lg border border-slate-200 w-full max-w-md text-left">
-          <h2 className="text-3xl font-extrabold text-center mb-6">Login</h2>
+          <h2 className="text-3xl font-extrabold text-center mb-6">{from?.adding ? "Add account" : "Login"}</h2>
+          {getAccounts().length > 0 && (
+            <div className="login-accounts">
+              <p>Saved on this device</p>
+              <AccountList currentKey={currentUser ? accountKey({ role: currentUser.role, user: currentUser }) : ""}
+                onDone={(account) => account && navigate(dashboardPath(account.role))} />
+            </div>
+          )}
           <form onSubmit={handleLogin}>
             {/* Display Error Message */}
             {error && <p className="text-red-500 text-center mb-4">{error}</p>}

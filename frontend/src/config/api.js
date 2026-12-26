@@ -30,7 +30,9 @@ api.interceptors.response.use(
         if (error.response?.status === 401) {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
-            window.location.href = '/login';
+            // The site uses # addresses; '/login' does not exist on GitHub Pages.
+            window.dispatchEvent(new Event('storage'));
+            window.location.hash = '#/login';
         }
         return Promise.reject(error);
     }

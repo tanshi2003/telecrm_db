@@ -1,7 +1,8 @@
-import React, { useContext } from "react";
+import React, { useContext, useState, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { ArrowUpRight, LogOut } from "lucide-react";
 import { AuthContext } from "../context/AuthContext";
+import UserSwitcher from "./UserSwitcher";
 
 const getDashboardPath = (role) =>
   ({
@@ -12,7 +13,9 @@ const getDashboardPath = (role) =>
   }[role?.toLowerCase()] || "/landingpage");
 
 const Navbar = () => {
-  const { isLoggedIn, user, logout } = useContext(AuthContext);
+  const { isLoggedIn, user } = useContext(AuthContext);
+  const [showAccounts, setShowAccounts] = useState(false);
+  const closeAccounts = useCallback(() => setShowAccounts(false), []);
   const navigate = useNavigate();
   const location = useLocation();
   const activeRole = user?.role || localStorage.getItem("role");
@@ -20,11 +23,6 @@ const Navbar = () => {
 
   const handleBrandClick = () => {
     navigate(isLoggedIn ? getDashboardPath(activeRole) : "/landingpage");
-  };
-
-  const handleMobileLogout = () => {
-    logout();
-    navigate("/login");
   };
 
   return (
@@ -53,13 +51,14 @@ const Navbar = () => {
           </div>
           <button
             type="button"
-            onClick={handleMobileLogout}
+            onClick={() => setShowAccounts(true)}
             className="navbar-mobile-logout"
-            aria-label="Sign out"
-            title="Sign out"
+            aria-label="Switch account or log out"
+            title="Switch account or log out"
           >
             <LogOut size={16} />
           </button>
+          {showAccounts && <UserSwitcher onClose={closeAccounts} />}
         </div>
       ) : (
         <div className="public-nav-actions">

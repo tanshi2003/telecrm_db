@@ -96,7 +96,7 @@ const AppContent = () => {
   return (
     <div className="telecrm-shell flex min-h-screen">
       <Navbar />
-      {isLoggedIn && <PhoneLink />}
+      {isLoggedIn && <PhoneLink key={`${user?.role}:${user?.id}`} />}
       {/* Sidebar is rendered once at the shell level for authenticated workspace routes */}
       {showSidebar && <Sidebar user={user} />}
       <div className={showSidebar ? "telecrm-content flex-grow" : "telecrm-content public-content w-full"}>

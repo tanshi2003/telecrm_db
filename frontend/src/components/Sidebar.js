@@ -1,7 +1,7 @@
-import React, { useState, useContext, useEffect, useRef } from "react";
-import { LayoutDashboard, Search, PlusCircle, FileText, Activity, BarChart2, Menu, ChevronLeft, LogOut } from "lucide-react";
+import React, { useState, useCallback } from "react";
+import { LayoutDashboard, Search, PlusCircle, FileText, Activity, BarChart2, Menu, ChevronLeft, ChevronsUpDown } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { AuthContext } from "../context/AuthContext";
+import UserSwitcher from "./UserSwitcher";
 
 const getDashboardPath = (r) =>
   ({
@@ -22,11 +22,10 @@ const formatRole = (r) =>
 
 const Sidebar = ({ user }) => {
   const [isExpanded, setIsExpanded] = useState(true);
-  const [showDropdown, setShowDropdown] = useState(false);
-  const profileRef = useRef(null);
+  const [showAccounts, setShowAccounts] = useState(false);
+  const closeAccounts = useCallback(() => setShowAccounts(false), []);
   const navigate = useNavigate();
   const location = useLocation();
-  const { logout } = useContext(AuthContext);
 
   const localUser = (() => {
     try {
@@ -37,22 +36,6 @@ const Sidebar = ({ user }) => {
   })();
 
   const role = (user?.role || localStorage.getItem("role") || "").toLowerCase();
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (profileRef.current && !profileRef.current.contains(e.target)) {
-        setShowDropdown(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const handleLogout = () => {
-    setShowDropdown(false);
-    logout();
-    navigate("/login");
-  };
 
   const campaignsPath = role === "manager" ? "/manager/campaigns" : "/admin/campaigns1";
 
@@ -110,12 +93,13 @@ const Sidebar = ({ user }) => {
           ))}
       </nav>
 
-      <div className="sidebar-profile relative" ref={profileRef}>
+      <div className="sidebar-profile relative" >
         <button
           type="button"
           className={`sidebar-profile-trigger w-full flex items-center gap-3 border-0 bg-transparent rounded-lg text-left hover:bg-slate-50 p-2 ${isExpanded ? "" : "justify-center"}`}
-          onClick={() => setShowDropdown(!showDropdown)}
-          title={!isExpanded ? `${localUser?.name || "User"} (${formatRole(role)})` : undefined}
+          aria-haspopup="dialog"
+          onClick={() => setShowAccounts(true)}
+          title="Switch account or log out"
         >
           <div className="profile-avatar w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0">
             {initials || "U"}
@@ -126,23 +110,13 @@ const Sidebar = ({ user }) => {
               <div className="profile-role">{formatRole(role)}</div>
             </div>
           )}
+          {isExpanded && <ChevronsUpDown size={16} className="ml-auto shrink-0 text-slate-400" aria-hidden="true" />}
         </button>
 
-        {showDropdown && (
-          <div className="sidebar-profile-dropdown">
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="w-full flex items-center gap-2 text-left text-sm text-red-600 hover:bg-red-50 rounded-lg px-3 py-2 border-0 bg-transparent"
-            >
-              <LogOut size={16} />
-              <span>Sign out</span>
-            </button>
-          </div>
-        )}
+        {showAccounts && <UserSwitcher onClose={closeAccounts} />}
       </div>
     </aside>
   );
 };
 
-export default Sidebar;
+export default Sidebar;
